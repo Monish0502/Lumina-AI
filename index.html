@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina AI — Mindful Chat, Music &amp; Relaxing Games</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <img src="/favicon.svg" alt="Lumina AI" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Lumina</span>
+            <span class="brand-tag">Mindful AI Companion</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close-btn" id="sidebar-close-btn" title="Close sidebar" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="new-chat-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New Chat</span>
+      </button>
+
+      <nav class="nav-menu" aria-label="Primary sections">
+        <button class="nav-item active" data-view="chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Chat</span>
+        </button>
+        <button class="nav-item" data-view="games">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+          <span>Relaxing Games</span>
+          <span class="nav-badge">4</span>
+        </button>
+        <button class="nav-item" data-view="music">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Premium Music</span>
+          <span class="nav-badge music-live-badge hidden" id="sidebar-music-badge">LIVE</span>
+        </button>
+        <button class="nav-item" data-view="wellness">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 4.6L19 9.8l-3.5 3.4.8 4.8L12 15.7 7.7 18l.8-4.8L5 9.8l4.8-2.2L12 3z"/></svg>
+          <span>Quotes &amp; Moods</span>
+        </button>
+        <button class="nav-item" id="open-download-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download App</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">
+        <span>Recent Chats</span>
+      </div>
+      <div class="conversation-list" id="conversation-list"></div>
+
+      <div class="sidebar-footer">
+        <button class="profile-chip" id="open-profile-btn" title="Edit your name and AI settings">
+          <div class="avatar-circle" id="sidebar-avatar">F</div>
+          <div class="profile-meta">
+            <span class="profile-name" id="sidebar-username">Friend</span>
+            <span class="profile-sub" id="sidebar-streak">0 day streak</span>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme">
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+
+          <div class="persona-picker">
+            <label for="persona-select" class="sr-only">AI Persona</label>
+            <select id="persona-select" class="persona-select" title="Choose Lumina AI Mode">
+              <option value="companion">Lumina Companion</option>
+              <option value="coach">Mindful Coach</option>
+              <option value="thinker">Deep Thinker</option>
+              <option value="coder">Code &amp; Study</option>
+            </select>
+            <span class="engine-pill" id="engine-pill">Smart Engine</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-pill" id="topbar-music-btn" title="Open Premium Music Studio">
+            <span class="eq-bars" id="topbar-eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="topbar-music-label">Premium Music</span>
+          </button>
+          <button class="topbar-pill" id="topbar-games-btn" title="Open Mind-Relaxing Games">
+            <span>🎮</span>
+            <span>Relax Games</span>
+          </button>
+          <button class="greeting-pill" id="topbar-greeting-btn" title="Personalize your greeting">
+            <span id="topbar-greeting-text">Good Evening, Friend</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Persistent Slim Audio Bar (in-flow so it never overlaps inputs) -->
+      <div class="mini-player hidden" id="mini-player">
+        <div class="mini-player-left">
+          <span class="mini-pulse">🎵</span>
+          <div>
+            <strong id="mini-track-title">Midnight Aurora</strong>
+            <small id="mini-track-meta">Playing • Lumina Soundscapes</small>
+          </div>
+        </div>
+        <div class="mini-player-controls">
+          <button class="icon-btn" id="mini-prev-btn" aria-label="Previous track">⏮</button>
+          <button class="btn-primary-sm" id="mini-play-btn">Pause</button>
+          <button class="icon-btn" id="mini-next-btn" aria-label="Next track">⏭</button>
+          <button class="icon-btn" id="mini-open-studio-btn" title="Open Music Studio" aria-label="Open Music Studio">↗</button>
+          <button class="icon-btn" id="mini-close-btn" title="Stop and close player bar" aria-label="Stop and close player bar">✕</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: AI CHAT WORKSPACE -->
+      <section class="view active" id="view-chat" aria-label="AI Chat Workspace">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-container">
+            <!-- Personalized Greeting + Motivation Card inside the Message Section -->
+            <div class="welcome-stage" id="welcome-stage">
+              <div class="greeting-hero-card">
+                <div class="greeting-top-row">
+                  <div class="greeting-badge" id="greeting-period-badge">
+                    <span class="greeting-icon" id="greeting-icon">✨</span>
+                    <span id="greeting-period-label">Evening Glow</span>
+                  </div>
+                  <div class="streak-pill" id="hero-streak-pill" title="Daily Buddy Check-In Streak">
+                    🔥 <span id="hero-streak-count">0</span> Day Streak
+                  </div>
+                </div>
+
+                <div class="greeting-headline-row">
+                  <h1 class="greeting-headline" id="greeting-headline">Good Evening, Friend</h1>
+                  <button class="edit-name-pill" id="inline-edit-name-btn" title="Set your name">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span id="inline-edit-name-label">Personalize Name</span>
+                  </button>
+                </div>
+
+                <!-- Quick inline name setter shown smoothly when username is still default -->
+                <form class="quick-name-bar hidden" id="quick-name-bar">
+                  <input type="text" id="quick-name-input" maxlength="32" placeholder="Enter your name so Lumina greets you personally..." autocomplete="off" />
+                  <button type="submit" class="btn-primary-sm">Save Name</button>
+                  <button type="button" class="btn-ghost-sm" id="quick-name-dismiss">Later</button>
+                </form>
+
+                <p class="greeting-subnote" id="greeting-subnote">Time to reflect, recharge, and enjoy calm company.</p>
+
+                <!-- Valuable Slogan & Positive Quote Motivation Section -->
+                <div class="motivation-grid">
+                  <div class="motivation-card slogan-card">
+                    <div class="motivation-label">
+                      <span>🌟 Today's Valuable Slogan</span>
+                    </div>
+                    <p class="slogan-text" id="daily-slogan-text">Small steps every day build extraordinary tomorrows.</p>
+                  </div>
+
+                  <div class="motivation-card quote-card">
+                    <div class="motivation-label">
+                      <span>💫 Positive Quote</span>
+                      <span class="quote-tag" id="daily-quote-tag">Mindfulness</span>
+                    </div>
+                    <blockquote class="quote-text" id="daily-quote-text">
+                      “Happiness is not something ready-made. It comes from your own actions.”
+                    </blockquote>
+                    <div class="quote-footer">
+                      <span class="quote-author" id="daily-quote-author">— Dalai Lama</span>
+                      <div class="quote-actions">
+                        <button class="mini-action-btn" id="refresh-inspiration-btn" title="Get new slogan &amp; quote">
+                          ↻ New Quote
+                        </button>
+                        <button class="mini-action-btn" id="save-quote-btn" title="Save this quote">
+                          ♡ Save
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Daily Buddy Check-In inside the Message Stream -->
+              <div class="message-row assistant daily-checkin-message" id="daily-checkin-card">
+                <div class="msg-avatar assistant-avatar">
+                  <img src="/favicon.svg" alt="Lumina" />
+                </div>
+                <div class="msg-content">
+                  <div class="msg-header">
+                    <span class="msg-sender">Lumina</span>
+                    <span class="msg-tag">Daily Buddy Check-In</span>
+                    <span class="msg-date" id="checkin-date-badge">Today</span>
+                  </div>
+                  <div class="msg-body">
+                    <p class="buddy-prompt-text" id="daily-buddy-prompt">
+                      Hey buddy, how is your day going? Have a nice day ahead! ✨
+                    </p>
+                    <p class="buddy-helper-text" id="buddy-checkin-status">
+                      Tap how you're feeling today or chat freely below — I'm always here for you!
+                    </p>
+                  </div>
+                  <div class="mood-chips" id="mood-chips">
+                    <button class="mood-chip" data-mood="Feeling Great" data-emoji="😄" data-reply="😄 I'm feeling great today!">😄 Feeling Great!</button>
+                    <button class="mood-chip" data-mood="Calm & Peaceful" data-emoji="😌" data-reply="😌 I'm feeling calm and peaceful today.">😌 Calm &amp; Peaceful</button>
+                    <button class="mood-chip" data-mood="Doing Okay" data-emoji="😐" data-reply="😐 I'm doing okay today.">😐 Doing Okay</button>
+                    <button class="mood-chip" data-mood="A Bit Tired" data-emoji="😴" data-reply="😴 I'm feeling a bit tired and could use a boost.">😴 Need a Boost</button>
+                    <button class="mood-chip" data-mood="Feeling Stressed" data-emoji="😮‍💨" data-reply="😮‍💨 I'm feeling a bit stressed today.">😮‍💨 Stressed</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Conversation Messages -->
+            <div class="messages-list" id="messages-list"></div>
+          </div>
+        </div>
+
+        <!-- Prompt Starters & Composer -->
+        <div class="composer-dock">
+          <div class="prompt-starters" id="prompt-starters">
+            <button class="starter-pill" data-prompt="Hey Lumina, motivate me with a positive thought and plan for today!">✨ Daily Motivation &amp; Plan</button>
+            <button class="starter-pill" data-prompt="I feel a little stressed—recommend a calming game and relaxing music.">🌿 Help Me Relax</button>
+            <button class="starter-pill" data-prompt="Explain how neural networks work in simple everyday language.">🧠 Explain a Concept</button>
+            <button class="starter-pill" data-prompt="Write a clean JavaScript debounced search function with comments.">💻 Write Clean Code</button>
+          </div>
+
+          <form class="composer-box" id="chat-form">
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Ask Lumina anything, or tell me how your day is going..."
+              aria-label="Message Lumina"
+            ></textarea>
+            <div class="composer-actions">
+              <button type="button" class="icon-btn" id="voice-input-btn" title="Voice input" aria-label="Voice input">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+              <button type="submit" class="send-btn" id="send-btn" title="Send message" aria-label="Send message">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="composer-hint">Lumina AI works out of the box with its mindful smart engine, or connect Gemini / OpenAI in Settings.</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MIND-RELAXING GAMES STUDIO -->
+      <section class="view" id="view-games" aria-label="Mind-Relaxing Games">
+        <div class="studio-container">
+          <div class="studio-header">
+            <div>
+              <h2>Mind-Relaxing Games Studio</h2>
+              <p>Unplug for a few minutes with gentle interactive sensory games designed to calm your mind.</p>
+            </div>
+            <div class="studio-controls">
+              <label class="toggle-chip">
+                <input type="checkbox" id="game-sfx-toggle" checked />
+                <span>Gentle Sound Chimes</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="game-tabs" id="game-tabs">
+            <button class="game-tab active" data-game="breathing">
+              <span class="game-tab-icon">🫧</span>
+              <div>
+                <strong>Cosmic Breath</strong>
+                <small>4-7-8 &amp; Box Breathing</small>
+              </div>
+            </button>
+            <button class="game-tab" data-game="zen-pond">
+              <span class="game-tab-icon">🪷</span>
+              <div>
+                <strong>Zen Ripple Pond</strong>
+                <small>Interactive Water &amp; Koi</small>
+              </div>
+            </button>
+            <button class="game-tab" data-game="bubbles">
+              <span class="game-tab-icon">✨</span>
+              <div>
+                <strong>Serenity Pop</strong>
+                <small>Harmonic Stress Bubbles</small>
+              </div>
+            </button>
+            <button class="game-tab" data-game="memory">
+              <span class="game-tab-icon">🌸</span>
+              <div>
+                <strong>Memory Bloom</strong>
+                <small>Calm Pattern Matching</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="game-stage" id="game-stage">
+            <!-- Game 1: Cosmic Breath -->
+            <div class="game-panel active" id="panel-breathing">
+              <div class="breath-layout">
+                <div class="breath-orb-wrap">
+                  <div class="breath-ring ring-outer"></div>
+                  <div class="breath-ring ring-mid"></div>
+                  <div class="breath-orb" id="breath-orb">
+                    <span class="breath-phase" id="breath-phase">Ready</span>
+                    <span class="breath-timer" id="breath-timer">Tap Start</span>
+                  </div>
+                </div>
+                <p class="breath-caption" id="breath-caption">Choose a breathing rhythm and follow the glowing orb.</p>
+                <div class="breath-controls">
+                  <select id="breath-pattern-select" class="select-pill" aria-label="Breathing Pattern">
+                    <option value="478">4-7-8 Deep Calm (4s In • 7s Hold • 8s Out)</option>
+                    <option value="box">Box Focus (4s In • 4s Hold • 4s Out • 4s Rest)</option>
+                    <option value="coherent">Coherent Heart (5s In • 5s Out)</option>
+                  </select>
+                  <button class="btn-primary" id="breath-toggle-btn">Start Breathing</button>
+                  <span class="zen-stat">Cycles completed: <strong id="breath-cycles">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game 2: Zen Ripple Pond -->
+            <div class="game-panel" id="panel-zen-pond">
+              <div class="canvas-game-header">
+                <div>
+                  <strong>Zen Ripple Pond</strong>
+                  <span class="muted">Click or glide gently across the water to create glowing ripples &amp; soothing water-drop chimes.</span>
+                </div>
+                <div class="canvas-actions">
+                  <span class="zen-stat">Ripples: <strong id="pond-ripples-count">0</strong></span>
+                  <button class="btn-ghost-sm" id="pond-petals-btn">Scatter Lotus Petals</button>
+                  <button class="btn-ghost-sm" id="pond-clear-btn">Still Water</button>
+                </div>
+              </div>
+              <canvas id="zen-pond-canvas" class="game-canvas" width="900" height="440"></canvas>
+            </div>
+
+            <!-- Game 3: Serenity Pop -->
+            <div class="game-panel" id="panel-bubbles">
+              <div class="canvas-game-header">
+                <div>
+                  <strong>Serenity Pop</strong>
+                  <span class="muted">Pop rising bioluminescent orbs—each pop plays a gentle pentatonic note.</span>
+                </div>
+                <div class="canvas-actions">
+                  <span class="zen-stat">Popped: <strong id="bubbles-score">0</strong></span>
+                  <button class="btn-ghost-sm" id="bubbles-burst-btn">Release Wave</button>
+                </div>
+              </div>
+              <canvas id="bubbles-canvas" class="game-canvas" width="900" height="440"></canvas>
+            </div>
+
+            <!-- Game 4: Mindful Memory Bloom -->
+            <div class="game-panel" id="panel-memory">
+              <div class="canvas-game-header">
+                <div>
+                  <strong>Mindful Memory Bloom</strong>
+                  <span class="muted">No timer, no rush—match peaceful nature &amp; cosmic pairs at your own rhythm.</span>
+                </div>
+                <div class="canvas-actions">
+                  <span class="zen-stat">Moves: <strong id="memory-moves">0</strong></span>
+                  <span class="zen-stat">Pairs: <strong id="memory-pairs">0 / 8</strong></span>
+                  <button class="btn-primary-sm" id="memory-reset-btn">New Garden</button>
+                </div>
+              </div>
+              <div class="memory-grid" id="memory-grid"></div>
+              <p class="memory-message" id="memory-message"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PREMIUM MUSIC & SOUNDSCAPES STUDIO -->
+      <section class="view" id="view-music" aria-label="Premium Music Studio">
+        <div class="studio-container">
+          <div class="studio-header">
+            <div>
+              <h2>Lumina Premium Music &amp; Soundscapes</h2>
+              <p>Studio-crafted procedural ambient, lo-fi, and meditation compositions that play seamlessly while you chat or relax.</p>
+            </div>
+            <div class="studio-controls">
+              <label class="btn-ghost-sm file-upload-label">
+                + Add Local Audio
+                <input type="file" id="custom-audio-input" accept="audio/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <!-- Active Now Playing Hero + Visualizer -->
+          <div class="music-hero-card">
+            <div class="now-playing-info">
+              <div class="album-disc" id="music-disc">
+                <div class="disc-inner">✨</div>
+              </div>
+              <div>
+                <span class="now-playing-badge" id="music-status-badge">Ready to Play</span>
+                <h3 id="music-current-title">Midnight Aurora</h3>
+                <p id="music-current-subtitle">Deep Space Ambient • Ethereal Fmaj9 Pads &amp; Starlight Bells</p>
+                <div class="music-transport">
+                  <button class="icon-btn-round" id="music-prev-btn" title="Previous Track" aria-label="Previous Track">⏮</button>
+                  <button class="play-hero-btn" id="music-play-btn" title="Play or Pause">▶ Play</button>
+                  <button class="icon-btn-round" id="music-next-btn" title="Next Track" aria-label="Next Track">⏭</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="visualizer-wrap">
+              <canvas id="music-visualizer" width="520" height="120"></canvas>
+              <div class="mixer-row">
+                <div class="slider-group">
+                  <label for="master-volume">Volume <span id="master-volume-val">70%</span></label>
+                  <input type="range" id="master-volume" min="0" max="100" value="70" />
+                </div>
+                <div class="slider-group">
+                  <label for="rain-layer">🌧️ Rain Layer <span id="rain-layer-val">0%</span></label>
+                  <input type="range" id="rain-layer" min="0" max="100" value="0" />
+                </div>
+                <div class="slider-group">
+                  <label for="hearth-layer">🌊 Ocean / Breeze <span id="hearth-layer-val">0%</span></label>
+                  <input type="range" id="hearth-layer" min="0" max="100" value="0" />
+                </div>
+                <div class="slider-group">
+                  <label for="sleep-timer-select">Sleep Timer</label>
+                  <select id="sleep-timer-select" class="select-pill">
+                    <option value="0">Off</option>
+                    <option value="5">5 min</option>
+                    <option value="15">15 min</option>
+                    <option value="30">30 min</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracks-grid" id="tracks-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: QUOTES & DAILY MOODS -->
+      <section class="view" id="view-wellness" aria-label="Daily Inspiration and Moods">
+        <div class="studio-container">
+          <div class="studio-header">
+            <div>
+              <h2>Daily Inspiration &amp; Mood Journal</h2>
+              <p>Track your daily buddy check-ins, collect positive quotes, and stay motivated every day.</p>
+            </div>
+            <button class="btn-primary-sm" id="wellness-new-quote-btn">↻ Inspire Me</button>
+          </div>
+
+          <div class="wellness-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Daily Streak</span>
+              <strong class="stat-value" id="wellness-streak-val">0 Days</strong>
+              <small>Check in daily with Lumina</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Today's Mood</span>
+              <strong class="stat-value" id="wellness-today-mood">Not logged yet</strong>
+              <small id="wellness-today-note">Reply to today's check-in in AI Chat</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Saved Quotes</span>
+              <strong class="stat-value" id="wellness-saved-count">0</strong>
+              <small>Your personal positivity library</small>
+            </div>
+          </div>
+
+          <div class="wellness-columns">
+            <div class="wellness-panel">
+              <h3>Recent Daily Check-Ins</h3>
+              <div class="checkin-history-list" id="checkin-history-list"></div>
+            </div>
+
+            <div class="wellness-panel">
+              <h3>Positive Quotes &amp; Slogans</h3>
+              <div class="quotes-filter-tabs">
+                <button class="filter-chip active" data-quote-filter="saved">Saved Favorites</button>
+                <button class="filter-chip" data-quote-filter="all">All Curated Quotes</button>
+              </div>
+              <div class="quotes-gallery" id="quotes-gallery"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Profile & AI Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Personalize Lumina AI</h3>
+        <button class="icon-btn" id="close-settings-btn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="settings-form" class="modal-body">
+        <div class="field-group">
+          <label for="settings-username">Your Name (used in daily greetings)</label>
+          <input type="text" id="settings-username" maxlength="36" placeholder="e.g., Alex" required />
+        </div>
+
+        <div class="field-group">
+          <label for="settings-theme">Appearance Theme</label>
+          <select id="settings-theme">
+            <option value="dark">Aurora Night (Dark Glass)</option>
+            <option value="light">Daylight Mist (Soft Light)</option>
+          </select>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="field-group">
+          <label for="settings-provider">AI Engine Provider</label>
+          <select id="settings-provider">
+            <option value="lumina-builtin">Lumina Smart Engine (Built-in, Zero Setup)</option>
+            <option value="gemini">Google Gemini API (Bring Your Key)</option>
+            <option value="openai">OpenAI ChatGPT API (Bring Your Key)</option>
+          </select>
+        </div>
+
+        <div class="field-group external-key-fields hidden" id="external-key-fields">
+          <label for="settings-apikey">API Key (stored locally in your browser only)</label>
+          <input type="password" id="settings-apikey" placeholder="Paste Gemini or OpenAI API key..." autocomplete="off" />
+          <label for="settings-model" style="margin-top: 8px;">Model Name (optional)</label>
+          <input type="text" id="settings-model" placeholder="e.g., gemini-2.5-flash or gpt-4o-mini" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost-sm" id="cancel-settings-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Preferences</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Download & Install App Modal -->
+  <div class="modal-backdrop hidden" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="download-modal-title">Download or Install Lumina AI</h3>
+        <button class="icon-btn" id="close-download-btn" aria-label="Close download modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="download-option-card">
+          <div>
+            <strong>Standalone Offline App (.html)</strong>
+            <p>Single self-contained file with AI Chat, Quotes, 4 Games &amp; 6 Music Tracks. Double-click to open in any browser without Node.js.</p>
+          </div>
+          <a class="btn-primary-sm download-link-btn" id="download-standalone-link" href="/api/download/standalone" download="Lumina-AI-Standalone.html">Download HTML</a>
+        </div>
+
+        <div class="download-option-card">
+          <div>
+            <strong>Full Portable Project (.zip)</strong>
+            <p>Complete app source, local JSON persistence, Gemini/OpenAI API proxy, and double-click <code>Start-Lumina.bat</code> launcher.</p>
+          </div>
+          <a class="btn-primary-sm download-link-btn" id="download-zip-link" href="/api/download/zip" download="Lumina-AI.zip">Download ZIP</a>
+        </div>
+
+        <div class="download-option-card">
+          <div>
+            <strong>Install as Desktop App (PWA)</strong>
+            <p id="pwa-install-hint">Pin Lumina AI as a standalone window on your Desktop, Start Menu, or Taskbar.</p>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="pwa-install-btn">Install App</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
