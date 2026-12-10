@@ -1,0 +1,20 @@
+{
+  "name": "lumina-ai",
+  "version": "1.0.0",
+  "description": "Lumina AI — Mindful AI chatting companion with personalized daily greetings, motivational quotes, premium ambient music, and mind-relaxing games.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "ai-chat",
+    "gemini",
+    "chatgpt",
+    "mindfulness",
+    "relaxing-games",
+    "ambient-music"
+  ],
+  "license": "MIT"
+}

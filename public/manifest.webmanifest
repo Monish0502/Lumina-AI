@@ -1,0 +1,17 @@
+{
+  "name": "Lumina AI — Mindful Companion",
+  "short_name": "Lumina AI",
+  "description": "Mindful AI chatting companion with daily greetings, motivational quotes, relaxing games, and premium ambient music.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
