@@ -4,10 +4,1947 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumina AI — Mindful Chat, Music &amp; Relaxing Games</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWluYUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjU2IiB5Mj0iNTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1bWluYUdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45NSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNhNWI0ZmMiIHN0b3Atb3BhY2l0eT0iMC40IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMCIgLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE4IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI0IiBmaWxsPSJ1cmwoI2x1bWluYUdsb3cpIiAvPgogIDxwYXRoIGQ9Ik0zMiAxMEMzNC4yIDIxLjggNDIuMiAyOS44IDU0IDMyQzQyLjIgMzQuMiAzNC4yIDQyLjIgMzIgNTRDMjkuOCA0Mi4yIDIxLjggMzQuMiAxMCAzMkMyMS44IDI5LjggMjkuOCAyMS44IDMyIDEwWiIgZmlsbD0idXJsKCNsdW1pbmFHcmFkKSIgLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZmZmZmZmIiAvPgo8L3N2Zz4K" />
+  
   <meta name="theme-color" content="#4f46e5" />
-  <link rel="stylesheet" href="/styles/app.css" />
+  <style>
+:root {
+  --bg-base: #070b14;
+  --bg-surface: rgba(17, 24, 39, 0.72);
+  --bg-surface-solid: #111827;
+  --bg-elevated: rgba(26, 36, 58, 0.78);
+  --bg-hover: rgba(148, 163, 184, 0.12);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(129, 140, 248, 0.35);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-1: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-3: #f472b6;
+  --accent-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #f472b6 100%);
+  --btn-grad: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #9333ea 100%);
+  --user-bubble: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.22));
+  --code-bg: #0b1120;
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg-base: #f2f5fb;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: rgba(241, 245, 252, 0.92);
+  --bg-hover: rgba(99, 102, 241, 0.08);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(99, 102, 241, 0.32);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --user-bubble: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.16));
+  --code-bg: #1e293b;
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Aurora Ambient Background */
+.aurora-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.28;
+  animation: auroraDrift 24s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .aurora-orb {
+  opacity: 0.2;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  background: #38bdf8;
+  top: -160px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 560px;
+  height: 560px;
+  background: #818cf8;
+  bottom: -180px;
+  right: -120px;
+  animation-delay: -8s;
+}
+
+.orb-3 {
+  width: 380px;
+  height: 380px;
+  background: #f472b6;
+  top: 35%;
+  left: 48%;
+  opacity: 0.14;
+  animation-delay: -15s;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, 35px) scale(1.1); }
+}
+
+/* Shell Layout */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(22px);
+  border-right: 1px solid var(--border-subtle);
+  transition: transform 0.25s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(129, 140, 248, 0.35);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.sidebar-close-btn {
+  display: none;
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.18));
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.new-chat-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: rgba(129, 140, 248, 0.16);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--accent-1);
+}
+
+.music-live-badge {
+  background: rgba(244, 114, 182, 0.2);
+  color: #f472b6;
+  animation: pulseSoft 1.8s infinite;
+}
+
+.sidebar-section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 6px 10px;
+}
+
+.conversation-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+.conv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.conv-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.conv-item.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.conv-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.conv-delete-btn {
+  opacity: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+
+.conv-item:hover .conv-delete-btn {
+  opacity: 1;
+}
+
+.conv-delete-btn:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.sidebar-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.profile-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.avatar-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--btn-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Buttons & Controls */
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.icon-btn-round {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.btn-primary, .btn-primary-sm {
+  border: none;
+  border-radius: 11px;
+  background: var(--btn-grad);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.btn-primary-sm {
+  padding: 7px 13px;
+  font-size: 0.8rem;
+}
+
+.btn-primary:hover, .btn-primary-sm:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.btn-ghost-sm {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.btn-ghost-sm:hover {
+  border-color: var(--border-strong);
+}
+
+/* Main Workspace */
+.main-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+
+.topbar {
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.persona-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.persona-select, .select-pill {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.engine-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.engine-pill:hover {
+  border-color: var(--accent-1);
+  background: rgba(56, 189, 248, 0.24);
+}
+
+.engine-pill.gemini-active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.25));
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #a5b4fc;
+}
+
+.topbar-pill, .greeting-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.topbar-pill:hover, .greeting-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.greeting-pill {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(244, 114, 182, 0.12));
+  font-weight: 600;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars span {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--accent-1);
+}
+
+.eq-bars.playing span:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+.eq-bars.playing span:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+.eq-bars.playing span:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* Views */
+.view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* Chat View */
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 20px 18px;
+}
+
+.chat-container {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Greeting Hero Card inside Message Section */
+.greeting-hero-card {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.greeting-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.greeting-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(129, 140, 248, 0.16);
+  color: var(--accent-2);
+}
+
+.streak-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.greeting-headline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.greeting-headline {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.edit-name-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.edit-name-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.quick-name-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.quick-name-bar input {
+  flex: 1;
+  min-width: 210px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.greeting-subnote {
+  margin: 6px 0 18px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.motivation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 14px;
+}
+
+.motivation-card {
+  border-radius: var(--radius-md);
+  padding: 15px 17px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slogan-card {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.12));
+}
+
+.motivation-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-1);
+}
+
+.quote-tag {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(244, 114, 182, 0.15);
+  color: var(--accent-3);
+}
+
+.slogan-text {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.quote-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.quote-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quote-author {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-action-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mini-action-btn:hover, .mini-action-btn.saved {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.mini-action-btn.saved {
+  color: var(--accent-3);
+}
+
+/* Message Rows */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+.message-row.user {
+  flex-direction: row-reverse;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+
+.assistant-avatar {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.assistant-avatar img {
+  width: 100%;
+  height: 100%;
+}
+
+.user-avatar {
+  background: var(--accent-grad);
+  color: #fff;
+}
+
+.msg-content {
+  max-width: 82%;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.message-row.user .msg-content {
+  background: var(--user-bubble);
+  border-color: var(--border-strong);
+}
+
+.daily-checkin-message .msg-content {
+  max-width: 100%;
+  flex: 1;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.85), rgba(30, 41, 69, 0.78));
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
+[data-theme="light"] .daily-checkin-message .msg-content {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.94));
+}
+
+.msg-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.msg-sender {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.msg-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-1);
+}
+
+.msg-date {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.buddy-prompt-text {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.buddy-helper-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.mood-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mood-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mood-chip:hover {
+  border-color: var(--accent-1);
+  transform: translateY(-1px);
+}
+
+.mood-chip.selected {
+  background: var(--btn-grad);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Markdown Body */
+.msg-body {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.msg-body p { margin: 0 0 10px; }
+.msg-body p:last-child { margin-bottom: 0; }
+.msg-body h1, .msg-body h2, .msg-body h3 {
+  margin: 12px 0 6px;
+  font-size: 1.02rem;
+}
+.msg-body ul, .msg-body ol {
+  margin: 6px 0 10px 20px;
+  padding: 0;
+}
+.msg-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent-2);
+  background: rgba(129, 140, 248, 0.1);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-primary);
+}
+
+.msg-body code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: rgba(148, 163, 184, 0.16);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.code-block-wrap {
+  margin: 10px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--code-bg);
+}
+
+.code-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.code-copy-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-block-wrap pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.code-block-wrap pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.msg-action-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.inline-launch-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inline-launch-btn:hover {
+  background: rgba(129, 140, 248, 0.25);
+}
+
+.msg-footer-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.msg-tool-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.msg-tool-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Typing indicator */
+.typing-dots {
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Composer Dock */
+.composer-dock {
+  flex-shrink: 0;
+  padding: 10px 20px 14px;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.prompt-starters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.starter-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.starter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.composer-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.composer-box textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: none;
+  max-height: 160px;
+  outline: none;
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: var(--btn-grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.composer-hint {
+  margin: 7px 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Studio Views (Games, Music, Wellness) */
+.studio-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 90px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.studio-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.studio-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+.studio-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* Games */
+.game-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.game-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.game-tab:hover {
+  border-color: var(--border-strong);
+}
+
+.game-tab.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.2));
+  border-color: var(--border-strong);
+}
+
+.game-tab-icon {
+  font-size: 1.5rem;
+}
+
+.game-tab strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.game-tab small {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.game-stage {
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.game-panel {
+  display: none;
+}
+
+.game-panel.active {
+  display: block;
+}
+
+/* Cosmic Breath */
+.breath-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  gap: 18px;
+}
+
+.breath-orb-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+}
+
+.breath-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+.ring-outer { inset: 0; }
+.ring-mid { inset: 22px; }
+
+.breath-orb {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #6366f1 65%, #ec4899 100%);
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: transform 1s ease-in-out, box-shadow 1s ease-in-out;
+}
+
+.breath-phase {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.breath-timer {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.breath-caption {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.breath-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.zen-stat {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.canvas-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.canvas-game-header .muted {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.canvas-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-canvas {
+  width: 100%;
+  height: 430px;
+  border-radius: 16px;
+  background: #060b16;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: block;
+}
+
+/* Memory Bloom */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(70px, 120px));
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+  user-select: none;
+}
+
+.memory-card:hover:not(.matched) {
+  transform: translateY(-2px);
+}
+
+.memory-card.hidden-face {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.22));
+  color: var(--accent-2);
+  font-size: 1.25rem;
+}
+
+.memory-card.matched {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.memory-message {
+  text-align: center;
+  color: var(--accent-1);
+  font-weight: 600;
+  min-height: 22px;
+}
+
+/* Premium Music Studio */
+.music-hero-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 20px;
+}
+
+.now-playing-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.album-disc {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #38bdf8, #818cf8, #f472b6, #38bdf8);
+  padding: 6px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 30px rgba(129, 140, 248, 0.35);
+}
+
+.album-disc.spinning {
+  animation: spinDisc 10s linear infinite;
+}
+
+@keyframes spinDisc {
+  to { transform: rotate(360deg); }
+}
+
+.disc-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+}
+
+.now-playing-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-1);
+}
+
+.now-playing-info h3 {
+  margin: 4px 0;
+  font-size: 1.25rem;
+}
+
+.now-playing-info p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.music-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.play-hero-btn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--btn-grad);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.visualizer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#music-visualizer {
+  width: 100%;
+  height: 100px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.mixer-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.slider-group input[type="range"] {
+  accent-color: #818cf8;
+  cursor: pointer;
+}
+
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.track-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.track-card.active {
+  border-color: var(--accent-1);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.16));
+}
+
+.track-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.track-icon {
+  font-size: 1.5rem;
+}
+
+.track-tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(129, 140, 248, 0.16);
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.track-card h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.track-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Wellness View */
+.wellness-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wellness-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 16px;
+}
+
+.wellness-panel {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.wellness-panel h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.checkin-history-list, .quotes-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item, .quote-gallery-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.quotes-filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--btn-grad);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Slim In-Flow Mini Player (below topbar so it never covers composer or content) */
+.mini-player {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+  backdrop-filter: blur(18px);
+}
+
+.mini-player-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-player-left strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.mini-player-left small {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field-group input, .field-group select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.modal-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 4px 0;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inline-ext-link {
+  font-size: 0.76rem;
+  color: var(--accent-1);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.inline-ext-link:hover {
+  text-decoration: underline;
+}
+
+.field-hint {
+  font-size: 0.76rem;
+  color: #34d399;
+}
+
+.gemini-test-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.gemini-test-status {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.gemini-test-status.ok { color: #34d399; }
+.gemini-test-status.err { color: #f87171; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.download-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.download-option-card strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.download-option-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.download-link-btn {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.toast {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .motivation-grid, .music-hero-card, .wellness-columns, .wellness-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .game-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop.visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 35;
+  }
+  .mobile-menu-btn, .sidebar-close-btn {
+    display: grid;
+  }
+  .topbar-pill {
+    display: none;
+  }
+  .msg-content {
+    max-width: 94%;
+  }
+  .mini-player {
+    padding: 8px 12px;
+  }
+}
+
+</style>
 </head>
 <body>
   <div class="aurora-backdrop" aria-hidden="true">
@@ -24,7 +1961,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Navigation sidebar">
       <div class="sidebar-header">
         <div class="brand-lockup">
-          <img src="/favicon.svg" alt="Lumina AI" class="brand-logo" />
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWluYUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjU2IiB5Mj0iNTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1bWluYUdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45NSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNhNWI0ZmMiIHN0b3Atb3BhY2l0eT0iMC40IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMCIgLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE4IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI0IiBmaWxsPSJ1cmwoI2x1bWluYUdsb3cpIiAvPgogIDxwYXRoIGQ9Ik0zMiAxMEMzNC4yIDIxLjggNDIuMiAyOS44IDU0IDMyQzQyLjIgMzQuMiAzNC4yIDQyLjIgMzIgNTRDMjkuOCA0Mi4yIDIxLjggMzQuMiAxMCAzMkMyMS44IDI5LjggMjkuOCAyMS44IDMyIDEwWiIgZmlsbD0idXJsKCNsdW1pbmFHcmFkKSIgLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZmZmZmZmIiAvPgo8L3N2Zz4K" alt="Lumina AI" class="brand-logo" />
           <div class="brand-text">
             <span class="brand-name">Lumina</span>
             <span class="brand-tag">Mindful AI Companion</span>
@@ -103,7 +2040,7 @@
               <option value="thinker">Deep Thinker</option>
               <option value="coder">Code &amp; Study</option>
             </select>
-            <span class="engine-pill" id="engine-pill">Smart Engine</span>
+            <button type="button" class="engine-pill" id="engine-pill" title="Configure Gemini API or AI Engine">Smart Engine</button>
           </div>
         </div>
 
@@ -119,7 +2056,7 @@
             <span>Relax Games</span>
           </button>
           <button class="greeting-pill" id="topbar-greeting-btn" title="Personalize your greeting">
-            <span id="topbar-greeting-text">Good Evening, Friend</span>
+            <span id="topbar-greeting-text">Welcome</span>
           </button>
         </div>
       </header>
@@ -152,7 +2089,7 @@
                 <div class="greeting-top-row">
                   <div class="greeting-badge" id="greeting-period-badge">
                     <span class="greeting-icon" id="greeting-icon">✨</span>
-                    <span id="greeting-period-label">Evening Glow</span>
+                    <span id="greeting-period-label">Mindful Space</span>
                   </div>
                   <div class="streak-pill" id="hero-streak-pill" title="Daily Buddy Check-In Streak">
                     🔥 <span id="hero-streak-count">0</span> Day Streak
@@ -160,7 +2097,7 @@
                 </div>
 
                 <div class="greeting-headline-row">
-                  <h1 class="greeting-headline" id="greeting-headline">Good Evening, Friend</h1>
+                  <h1 class="greeting-headline" id="greeting-headline">Welcome</h1>
                   <button class="edit-name-pill" id="inline-edit-name-btn" title="Set your name">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                     <span id="inline-edit-name-label">Personalize Name</span>
@@ -211,7 +2148,7 @@
               <!-- Daily Buddy Check-In inside the Message Stream -->
               <div class="message-row assistant daily-checkin-message" id="daily-checkin-card">
                 <div class="msg-avatar assistant-avatar">
-                  <img src="/favicon.svg" alt="Lumina" />
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWluYUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjU2IiB5Mj0iNTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1bWluYUdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45NSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNhNWI0ZmMiIHN0b3Atb3BhY2l0eT0iMC40IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMCIgLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE4IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI0IiBmaWxsPSJ1cmwoI2x1bWluYUdsb3cpIiAvPgogIDxwYXRoIGQ9Ik0zMiAxMEMzNC4yIDIxLjggNDIuMiAyOS44IDU0IDMyQzQyLjIgMzQuMiAzNC4yIDQyLjIgMzIgNTRDMjkuOCA0Mi4yIDIxLjggMzQuMiAxMCAzMkMyMS44IDI5LjggMjkuOCAyMS44IDMyIDEwWiIgZmlsbD0idXJsKCNsdW1pbmFHcmFkKSIgLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZmZmZmZmIiAvPgo8L3N2Zz4K" alt="Lumina" />
                 </div>
                 <div class="msg-content">
                   <div class="msg-header">
@@ -537,16 +2474,33 @@
           <label for="settings-provider">AI Engine Provider</label>
           <select id="settings-provider">
             <option value="lumina-builtin">Lumina Smart Engine (Built-in, Zero Setup)</option>
-            <option value="gemini">Google Gemini API (Bring Your Key)</option>
+            <option value="gemini">Google Gemini API (Recommended Cloud AI)</option>
             <option value="openai">OpenAI ChatGPT API (Bring Your Key)</option>
           </select>
+          <small class="field-hint hidden" id="server-gemini-note">✓ Server Gemini API key detected in .env — ready automatically!</small>
         </div>
 
         <div class="field-group external-key-fields hidden" id="external-key-fields">
-          <label for="settings-apikey">API Key (stored locally in your browser only)</label>
-          <input type="password" id="settings-apikey" placeholder="Paste Gemini or OpenAI API key..." autocomplete="off" />
-          <label for="settings-model" style="margin-top: 8px;">Model Name (optional)</label>
-          <input type="text" id="settings-model" placeholder="e.g., gemini-2.5-flash or gpt-4o-mini" />
+          <div class="field-label-row">
+            <label for="settings-apikey">API Key (stored locally on your device)</label>
+            <a class="inline-ext-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get Gemini Key ↗</a>
+          </div>
+          <input type="password" id="settings-apikey" placeholder="Paste Gemini (AIza...) or OpenAI (sk-...) key..." autocomplete="off" />
+
+          <label for="settings-model-preset" style="margin-top: 8px;">Gemini / AI Model</label>
+          <select id="settings-model-preset">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Recommended)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gpt-4o-mini">gpt-4o-mini (OpenAI)</option>
+            <option value="custom">Custom model name...</option>
+          </select>
+          <input type="text" id="settings-model" class="hidden" placeholder="Enter custom model name (e.g., gemini-2.5-flash)" />
+
+          <div class="gemini-test-row">
+            <button type="button" class="btn-ghost-sm" id="test-gemini-btn">Test Gemini Connection</button>
+            <span class="gemini-test-status" id="gemini-test-status"></span>
+          </div>
         </div>
 
         <div class="modal-footer">
@@ -565,6 +2519,14 @@
         <button class="icon-btn" id="close-download-btn" aria-label="Close download modal">✕</button>
       </div>
       <div class="modal-body">
+        <div class="download-option-card">
+          <div>
+            <strong>Android Mobile App (.apk)</strong>
+            <p id="download-apk-desc">Native Android WebView app with Gemini API, 4 Games &amp; 6 Music Tracks. Built via GitHub Actions or Android Studio (<code>android/</code>).</p>
+          </div>
+          <a class="btn-primary-sm download-link-btn" id="download-apk-link" href="https://github.com/Monish0502/CHAT-AI/releases/latest" target="_blank" rel="noopener noreferrer">Get APK</a>
+        </div>
+
         <div class="download-option-card">
           <div>
             <strong>Standalone Offline App (.html)</strong>
@@ -595,6 +2557,3013 @@
   <!-- Toast notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js"></script>
+  <script>
+(() => {
+"use strict";
+/**
+ * Curated motivational slogans, positive quotes, daily buddy check-in prompts,
+ * and dynamic time-of-day greeting helpers for Lumina AI.
+ */
+const SLOGANS = [
+  "Small steps every day build extraordinary tomorrows.",
+  "Clarity begins the moment you pause and breathe.",
+  "Your calm mind is your greatest superpower.",
+  "Progress quietly, shine brightly, stay kind to yourself.",
+  "Every sunrise is a fresh canvas—paint it with intention.",
+  "Consistency beats intensity; gentle effort compounds daily.",
+  "Peace is not the absence of noise, it is the mastery of focus.",
+  "Turn curiosity into momentum and doubts into stepping stones.",
+  "Protect your energy, nourish your mind, trust your journey.",
+  "Great ideas grow in calm spaces.",
+  "Today is a gift—unwrap it with gratitude and courage.",
+  "Be proud of how far you have come while walking toward who you are becoming."
+];
+const POSITIVE_QUOTES = [
+  {
+    text: "Happiness is not something ready-made. It comes from your own actions.",
+    author: "Dalai Lama",
+    tag: "Mindfulness"
+  },
+  {
+    text: "Almost everything will work again if you unplug it for a few minutes, including you.",
+    author: "Anne Lamott",
+    tag: "Rest"
+  },
+  {
+    text: "You are never too old to set another goal or to dream a new dream.",
+    author: "C.S. Lewis",
+    tag: "Growth"
+  },
+  {
+    text: "Keep your face always toward the sunshine—and shadows will fall behind you.",
+    author: "Walt Whitman",
+    tag: "Positivity"
+  },
+  {
+    text: "Within you, there is a stillness and a sanctuary to which you can retreat at any time.",
+    author: "Hermann Hesse",
+    tag: "Calm"
+  },
+  {
+    text: "Do what you can, with what you have, where you are.",
+    author: "Theodore Roosevelt",
+    tag: "Action"
+  },
+  {
+    text: "Believe you can and you're halfway there.",
+    author: "Theodore Roosevelt",
+    tag: "Confidence"
+  },
+  {
+    text: "Start where you are. Use what you have. Do what you can.",
+    author: "Arthur Ashe",
+    tag: "Courage"
+  },
+  {
+    text: "The present moment is filled with joy and happiness. If you are attentive, you will see it.",
+    author: "Thich Nhat Hanh",
+    tag: "Presence"
+  },
+  {
+    text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+    author: "Ralph Waldo Emerson",
+    tag: "Strength"
+  },
+  {
+    text: "Act as if what you do makes a difference. It does.",
+    author: "William James",
+    tag: "Purpose"
+  },
+  {
+    text: "Slow down and everything you are chasing will come around and catch you.",
+    author: "John De Paola",
+    tag: "Serenity"
+  },
+  {
+    text: "Success is the sum of small efforts, repeated day in and day out.",
+    author: "Robert Collier",
+    tag: "Persistence"
+  },
+  {
+    text: "A calm sea does not make a skilled sailor, yet every storm passes into stillness.",
+    author: "Lumina Reflection",
+    tag: "Resilience"
+  }
+];
+const DAILY_BUDDY_PROMPTS = [
+  "Hey buddy, how is your day going? Have a nice day ahead! ✨",
+  "Hey buddy! Hope you're having a nice day so far—how is your day going right now?",
+  "Hey buddy, just checking in on you! How is your day going? Wishing you a bright and peaceful day!",
+  "Hey buddy! Have a nice day today! How is your energy feeling—ready to create, learn, or unwind?",
+  "Hey buddy, it's awesome to see you! How is your day going? Take a deep breath and have a wonderful day!",
+  "Hey buddy! Sending good vibes your way—how is your day going, and what's on your mind today?"
+];
+
+/**
+ * Determine time-of-day greeting details for a given Date.
+ * Ensures Good Morning (05:00-11:59), Good Afternoon (12:00-16:59),
+ * and Good Evening (17:00-04:59) with helpful contextual subtitle.
+ */
+function getGreetingForDate(date = new Date(), username = "Friend") {
+  const hour = date.getHours();
+  const safeName = (username || "Friend").trim() || "Friend";
+
+  let period = "evening";
+  let salutation = "Good Evening";
+  let icon = "moon";
+  let subNote = "Winding down or creating under the stars — take a peaceful breath.";
+
+  if (hour >= 5 && hour < 12) {
+    period = "morning";
+    salutation = "Good Morning";
+    icon = "sunrise";
+    subNote = "A fresh sunrise and endless possibilities await you today.";
+  } else if (hour >= 12 && hour < 17) {
+    period = "afternoon";
+    salutation = "Good Afternoon";
+    icon = "sun";
+    subNote = "Keep your momentum gentle and steady through the afternoon.";
+  } else if (hour >= 17 && hour < 22) {
+    period = "evening";
+    salutation = "Good Evening";
+    icon = "sunset";
+    subNote = "Time to reflect, recharge, and enjoy calm company.";
+  }
+
+  return {
+    period,
+    salutation,
+    headline: `${salutation}, ${safeName}`,
+    icon,
+    subNote
+  };
+}
+
+/**
+ * Deterministic daily index plus optional offset for manual refresh.
+ */
+function getDailyContent(date = new Date(), offset = 0) {
+  const daySeed =
+    date.getFullYear() * 10000 +
+    (date.getMonth() + 1) * 100 +
+    date.getDate();
+
+  const sloganIndex = Math.abs(daySeed + offset) % SLOGANS.length;
+  const quoteIndex = Math.abs(daySeed * 3 + offset) % POSITIVE_QUOTES.length;
+  const buddyIndex = Math.abs(daySeed * 7 + offset) % DAILY_BUDDY_PROMPTS.length;
+
+  return {
+    dateKey: formatDateKey(date),
+    slogan: SLOGANS[sloganIndex],
+    quote: POSITIVE_QUOTES[quoteIndex],
+    buddyQuestion: DAILY_BUDDY_PROMPTS[buddyIndex]
+  };
+}
+function formatDateKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+
+/**
+ * Safe recursive-descent math expression evaluator (supports +, -, *, /, %, ^, parentheses).
+ * Never uses eval or Function().
+ */
+function evaluateSafeMath(expr) {
+  const cleaned = expr.replace(/\s+/g, "");
+  if (!cleaned || !/^[0-9+\-*/().%^]+$/.test(cleaned)) {
+    return null;
+  }
+
+  let pos = 0;
+
+  function peek() {
+    return cleaned[pos];
+  }
+
+  function consume() {
+    return cleaned[pos++];
+  }
+
+  function parseExpression() {
+    let left = parseTerm();
+    while (peek() === "+" || peek() === "-") {
+      const op = consume();
+      const right = parseTerm();
+      left = op === "+" ? left + right : left - right;
+    }
+    return left;
+  }
+
+  function parseTerm() {
+    let left = parsePower();
+    while (peek() === "*" || peek() === "/" || peek() === "%") {
+      const op = consume();
+      const right = parsePower();
+      if ((op === "/" || op === "%") && right === 0) {
+        throw new Error("Division by zero");
+      }
+      if (op === "*") left *= right;
+      else if (op === "/") left /= right;
+      else left %= right;
+    }
+    return left;
+  }
+
+  function parsePower() {
+    const base = parseFactor();
+    if (peek() === "^") {
+      consume();
+      const exp = parsePower();
+      return Math.pow(base, exp);
+    }
+    return base;
+  }
+
+  function parseFactor() {
+    if (peek() === "+") {
+      consume();
+      return parseFactor();
+    }
+    if (peek() === "-") {
+      consume();
+      return -parseFactor();
+    }
+    if (peek() === "(") {
+      consume();
+      const value = parseExpression();
+      if (consume() !== ")") {
+        throw new Error("Mismatched parentheses");
+      }
+      return value;
+    }
+    const start = pos;
+    let seenDot = false;
+    while (pos < cleaned.length) {
+      const ch = cleaned[pos];
+      if (ch >= "0" && ch <= "9") {
+        pos++;
+      } else if (ch === "." && !seenDot) {
+        seenDot = true;
+        pos++;
+      } else {
+        break;
+      }
+    }
+    if (start === pos) {
+      throw new Error("Unexpected token");
+    }
+    return Number(cleaned.slice(start, pos));
+  }
+
+  try {
+    const result = parseExpression();
+    if (pos !== cleaned.length || !Number.isFinite(result)) {
+      return null;
+    }
+    return Number.isInteger(result) ? result : Number(result.toFixed(6));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generates thoughtful, structured, Gemini/ChatGPT-style responses using Lumina's
+ * built-in conversational engine (works 100% offline with zero API keys).
+ */
+function generateBuiltinReply({
+  message,
+  history = [],
+  username = "Friend",
+  persona = "companion",
+  now = new Date()
+}) {
+  const input = String(message || "").trim();
+  const lower = input.toLowerCase();
+  const safeName = (username || "Friend").trim() || "Friend";
+  const greeting = getGreetingForDate(now, safeName);
+
+  // 1. Check for daily check-in mood keywords or greetings
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening|yo|hola|sup)\b/.test(lower)) {
+    const slogan = SLOGANS[now.getDate() % SLOGANS.length];
+    return {
+      text: `${greeting.salutation}, **${safeName}**! ✨\n\nHey buddy, how is your day going so far? Wishing you a bright, productive, and peaceful day!\n\n> *"${slogan}"*\n\nWhat would you like to explore together today? We can brainstorm ideas, write code, plan your day, play a mind-relaxing game, or put on some calming music.`,
+      actions: [
+        { type: "open_music", label: "Play Ambient Music", trackId: "kyoto-rain" },
+        { type: "open_game", label: "Try Cosmic Breathing", gameId: "breathing" }
+      ]
+    };
+  }
+
+  if (/(stressed|anxious|overwhelmed|sad|down|tired|exhausted|burned out|burnt out|bad day|rough day|worried)/.test(lower)) {
+    const quote = POSITIVE_QUOTES[(now.getDate() + input.length) % POSITIVE_QUOTES.length];
+    return {
+      text: `I hear you, **${safeName}**, and it's completely okay to feel that way. Take one slow, gentle breath right now—you don't have to carry everything all at once.\n\n> *"${quote.text}"* — **${quote.author}**\n\nHere is a quick 2-minute reset I recommend for you:\n1. **Drop your shoulders** and unclench your jaw.\n2. **Inhale for 4s, hold for 7s, exhale for 8s** with the Cosmic Breath orb.\n3. Put on **Kyoto Rain & Lo-Fi Piano** or **432Hz Chakra Solitude** while we chat or take a breather.\n\nWant to talk through what's weighing on you, or launch a calming activity right now?`,
+      actions: [
+        { type: "open_game", label: "Start 4-7-8 Breathing", gameId: "breathing" },
+        { type: "open_game", label: "Zen Ripple Pond", gameId: "zen-pond" },
+        { type: "open_music", label: "Play 432Hz Meditation", trackId: "chakra-432" }
+      ]
+    };
+  }
+
+  if (/(feeling great|calm & peaceful|amazing|awesome|good day|happy|excited|grateful|wonderful|doing good|doing great|peaceful|calm & focused)/.test(lower)) {
+    const slogan = SLOGANS[(now.getMinutes() + now.getDate()) % SLOGANS.length];
+    return {
+      text: `That makes me smile, **${safeName}**! 🌟 Hold onto that great energy—have a wonderful day ahead!\n\n**Today's Thought to Amplify Your Momentum:**\n> *"${slogan}"*\n\nWould you like to channel this energy into building something cool, brainstorming a creative idea, or keeping a soothing **Focus Flow** soundtrack going in the background?`,
+      actions: [
+        { type: "open_music", label: "Play Focus Flow", trackId: "focus-flow" },
+        { type: "open_game", label: "Mindful Memory Bloom", gameId: "memory" }
+      ]
+    };
+  }
+
+  if (/(doing okay|just okay|so-so|alright)/.test(lower)) {
+    const quote = POSITIVE_QUOTES[(now.getDate() + input.length) % POSITIVE_QUOTES.length];
+    return {
+      text: `Steady days count too, **${safeName}**! 🌤️ Wishing you a gentle lift and a nice day ahead.\n\n> *"${quote.text}"* — **${quote.author}**\n\nWant to boost your day with a light **Kyoto Rain Lo-Fi** vibe, play a quick round of **Serenity Pop**, or chat about anything on your mind?`,
+      actions: [
+        { type: "open_music", label: "Play Kyoto Rain Lo-Fi", trackId: "kyoto-rain" },
+        { type: "open_game", label: "Try Serenity Pop", gameId: "bubbles" }
+      ]
+    };
+  }
+
+  // 2. Requests for music or relaxing games
+  if (/(play|put on|listen|start).*(music|song|track|sound|rain|lofi|lo-fi|ambient|audio)/.test(lower) || /^(music|relaxing music)$/.test(lower)) {
+    return {
+      text: `Opening **Lumina Soundscapes** for you, ${safeName}! 🎵\n\nYou can blend soothing tracks like **Midnight Aurora**, **Kyoto Rain & Lo-Fi Piano**, or **Oceanic Twilight** with custom rain or hearth textures—and the music keeps playing smoothly even while we chat or while you play games.`,
+      actions: [
+        { type: "open_music", label: "Play Midnight Aurora", trackId: "midnight-aurora" },
+        { type: "open_music", label: "Play Kyoto Rain Lo-Fi", trackId: "kyoto-rain" }
+      ]
+    };
+  }
+
+  if (/(play|open|start|try).*(game|relax|breathe|breathing|pond|bubble|memory|puzzle)/.test(lower) || /^(games|relax)$/.test(lower)) {
+    return {
+      text: `Let's give your mind a refreshing break, **${safeName}**! 🌿\n\nChoose any of Lumina's mind-relaxing experiences below:\n- **Cosmic Breath**: Guided 4-7-8 & Box Breathing visualizer\n- **Zen Ripple Pond**: Interactive glowing water pond with drifting koi & harmonic chimes\n- **Serenity Pop**: Floating bioluminescent bubbles in a calming pentatonic scale\n- **Mindful Memory Bloom**: Peaceful untimed nature-symbol matching puzzle`,
+      actions: [
+        { type: "open_game", label: "Zen Ripple Pond", gameId: "zen-pond" },
+        { type: "open_game", label: "Serenity Pop", gameId: "bubbles" },
+        { type: "open_game", label: "Cosmic Breath", gameId: "breathing" },
+        { type: "open_game", label: "Memory Bloom", gameId: "memory" }
+      ]
+    };
+  }
+
+  // 3. Motivation / Quote / Slogan requests
+  if (/(motivat|quote|slogan|inspire|inspiration|positive|affirmation)/.test(lower)) {
+    const q1 = POSITIVE_QUOTES[(now.getSeconds() + input.length) % POSITIVE_QUOTES.length];
+    const slogan = SLOGANS[(now.getSeconds() + now.getMinutes()) % SLOGANS.length];
+    return {
+      text: `Here is a fresh dose of positivity for you, **${safeName}** ✨\n\n**Valuable Slogan:**\n> **${slogan}**\n\n**Positive Quote:**\n> *"${q1.text}"* — **${q1.author}**\n\nRemember: you don't need to have everything figured out today. Just take one kind, deliberate step forward. Have a nice day!`,
+      actions: [
+        { type: "refresh_inspiration", label: "Show Another Quote" }
+      ]
+    };
+  }
+
+  // 4. Math evaluation
+  const mathMatch = input.match(/(?:what is|calculate|compute|solve|eval|=)?\s*([0-9+\-*/().%^\s]{3,})$/i);
+  if (mathMatch) {
+    const candidate = mathMatch[1].trim();
+    if (/[+\-*/%^]/.test(candidate)) {
+      const value = evaluateSafeMath(candidate);
+      if (value !== null) {
+        return {
+          text: `Here is the calculation:\n\n\`\`\`\n${candidate} = ${value}\n\`\`\`\n\nNeed any breakdown or follow-up calculation, ${safeName}?`
+        };
+      }
+    }
+  }
+
+  // 5. Coding & technical assistance
+  if (/(javascript|python|html|css|react|node|sql|function|code|bug|debug|algorithm|api|sort|fibonacci|fetch)/.test(lower)) {
+    return buildCodingReply(input, safeName);
+  }
+
+  // 6. Planning, writing, brainstorming, or study help
+  if (/(plan|schedule|todo|to-do|roadmap|routine|study|productivity)/.test(lower)) {
+    return {
+      text: `Let's design a calm, realistic plan for you, **${safeName}** 📋\n\n### Mindful 3-Tier Focus Plan\n1. **Must-Do Anchor (1 task)**: Pick the single most meaningful task—give it 25 focused minutes.\n2. **Steady Progress (2 tasks)**: Handle two smaller wins while listening to **Focus Flow**.\n3. **Recharge Ritual (10 mins)**: Step away, hydrate, and unwind with **Zen Ripple Pond**.\n\nTell me the topic or tasks on your plate today, and I'll organize a custom timeline for you!`
+    };
+  }
+
+  if (/(write|draft|email|essay|poem|story|caption|summarize|summary)/.test(lower)) {
+    return {
+      text: `I'd love to help write or refine that for you, **${safeName}** ✍️\n\nTo tailor the tone and structure perfectly, here is a quick draft template you can customize—or share a few bullet points and I'll polish it right away:\n\n- **Opening Hook**: Warm, clear purpose in 1–2 sentences.\n- **Core Message**: Key details structured cleanly for easy reading.\n- **Closing Action**: Friendly next step and appreciation.\n\n*Tip:* If you add your Gemini or OpenAI API key in **Settings**, I can also generate full multi-page creative drafts using frontier cloud models!`
+    };
+  }
+
+  // 7. Persona-flavored general conversation fallback
+  const turnCount = history.filter((m) => m.role === "user").length;
+  const personaIntro =
+    persona === "coach"
+      ? `Thinking about this mindfully with you, **${safeName}**`
+      : persona === "thinker"
+        ? `Let's break down *"${truncate(input, 70)}"* thoughtfully`
+        : persona === "coder"
+          ? `Here is a structured technical perspective for you, **${safeName}**`
+          : `I'm right here with you, **${safeName}**`;
+
+  const followUp =
+    turnCount === 0
+      ? "Feel free to ask follow-up questions, explore an idea step by step, or connect an external Gemini/OpenAI key in Settings anytime for cloud LLM responses."
+      : "Want to dive deeper into any part of this, or take a quick mindful break with music or a game?";
+
+  return {
+    text: `${personaIntro}:\n\nYou asked about **"${truncate(input, 90)}"**.\n\n### Key Perspectives\n- **Core Idea**: Start by defining the exact outcome you want—clarity turns big questions into simple steps.\n- **Actionable Next Step**: Break it into one 10-minute experiment you can test right now.\n- **Mindful Check**: Keep your pace steady and curious rather than rushed.\n\n${followUp}`,
+    actions: [
+      { type: "open_music", label: "Focus Soundtrack", trackId: "focus-flow" }
+    ]
+  };
+}
+
+function buildCodingReply(input, safeName) {
+  const lower = input.toLowerCase();
+  if (lower.includes("python")) {
+    return {
+      text: `Here is a clean, readable Python example tailored to your question, **${safeName}**:\n\n\`\`\`python\ndef solve_task(items: list[str]) -> list[str]:\n    \"\"\"Process and return clean normalized entries.\"\"\"\n    return [item.strip().title() for item in items if item.strip()]\n\nif __name__ == "__main__":\n    sample = ["  lumina ai ", "mindful code", ""]\n    print(solve_task(sample))\n\`\`\`\n\nShare your exact function requirements or error trace and I'll help debug or adapt it!`
+    };
+  }
+
+  return {
+    text: `Here is a clean modern JavaScript pattern you can adapt right away, **${safeName}**:\n\n\`\`\`javascript\nasync function fetchWithTimeout(url, timeoutMs = 5000) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), timeoutMs);\n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);\n    return await res.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\n\`\`\`\n\nPaste any snippet or describe the exact feature/bug you're working on and we'll refine it together!`
+  };
+}
+
+function truncate(str, max) {
+  return str.length > max ? `${str.slice(0, max - 1)}…` : str;
+}
+
+/**
+ * Safe lightweight Markdown renderer for Lumina AI chat messages.
+ * Escapes HTML first to prevent XSS, then transforms code fences, blockquotes,
+ * headings, lists, inline code, bold, italic, and links cleanly.
+ */
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatInline(escapedText) {
+  let out = escapedText;
+  // Inline code
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  // Bold
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  // Italic
+  out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  // Safe http/https links
+  out = out.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+  return out;
+}
+function renderMarkdown(rawText) {
+  const source = String(rawText || "");
+  const codeBlocks = [];
+
+  // Extract fenced code blocks first
+  const withPlaceholders = source.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    const idx = codeBlocks.length;
+    const safeLang = escapeHtml(lang || "code");
+    const safeCode = escapeHtml(code.replace(/\n$/, ""));
+    codeBlocks.push(
+      `<div class="code-block-wrap">
+        <div class="code-block-head">
+          <span>${safeLang}</span>
+          <button type="button" class="code-copy-btn" data-copy-code>Copy</button>
+        </div>
+        <pre><code>${safeCode}</code></pre>
+      </div>`
+    );
+    return `\n@@CODEBLOCK_${idx}@@\n`;
+  });
+
+  const lines = withPlaceholders.split(/\r?\n/);
+  const htmlParts = [];
+  let inUl = false;
+  let inOl = false;
+
+  const closeLists = () => {
+    if (inUl) {
+      htmlParts.push("</ul>");
+      inUl = false;
+    }
+    if (inOl) {
+      htmlParts.push("</ol>");
+      inOl = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+
+    const blockMatch = line.match(/^@@CODEBLOCK_(\d+)@@$/);
+    if (blockMatch) {
+      closeLists();
+      htmlParts.push(codeBlocks[Number(blockMatch[1])]);
+      continue;
+    }
+
+    if (!line) {
+      closeLists();
+      continue;
+    }
+
+    const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
+    if (headingMatch) {
+      closeLists();
+      const level = headingMatch[1].length;
+      htmlParts.push(`<h${level}>${formatInline(escapeHtml(headingMatch[2]))}</h${level}>`);
+      continue;
+    }
+
+    if (line.startsWith("> ")) {
+      closeLists();
+      htmlParts.push(`<blockquote>${formatInline(escapeHtml(line.slice(2)))}</blockquote>`);
+      continue;
+    }
+
+    const ulMatch = line.match(/^[-*]\s+(.+)$/);
+    if (ulMatch) {
+      if (inOl) {
+        htmlParts.push("</ol>");
+        inOl = false;
+      }
+      if (!inUl) {
+        htmlParts.push("<ul>");
+        inUl = true;
+      }
+      htmlParts.push(`<li>${formatInline(escapeHtml(ulMatch[1]))}</li>`);
+      continue;
+    }
+
+    const olMatch = line.match(/^\d+\.\s+(.+)$/);
+    if (olMatch) {
+      if (inUl) {
+        htmlParts.push("</ul>");
+        inUl = false;
+      }
+      if (!inOl) {
+        htmlParts.push("<ol>");
+        inOl = true;
+      }
+      htmlParts.push(`<li>${formatInline(escapeHtml(olMatch[1]))}</li>`);
+      continue;
+    }
+
+    closeLists();
+    htmlParts.push(`<p>${formatInline(escapeHtml(line))}</p>`);
+  }
+
+  closeLists();
+  return htmlParts.join("");
+}
+
+
+/**
+ * Computes client-side local time greeting so the greeting always reflects
+ * the user's exact local wall-clock time.
+ */
+function getLocalGreeting(username = "Friend", date = new Date()) {
+  const hour = date.getHours();
+  const safeName = (username || "Friend").trim() || "Friend";
+
+  if (hour >= 5 && hour < 12) {
+    return {
+      period: "morning",
+      badge: "Morning Glow",
+      icon: "🌅",
+      headline: `Good Morning, ${safeName}`,
+      subNote: "A fresh sunrise and endless possibilities await you today."
+    };
+  }
+  if (hour >= 12 && hour < 17) {
+    return {
+      period: "afternoon",
+      badge: "Afternoon Focus",
+      icon: "☀️",
+      headline: `Good Afternoon, ${safeName}`,
+      subNote: "Keep your momentum gentle and steady through the afternoon."
+    };
+  }
+  return {
+    period: "evening",
+    badge: hour >= 22 || hour < 5 ? "Peaceful Late Evening" : "Evening Calm",
+    icon: "🌙",
+    headline: `Good Evening, ${safeName}`,
+    subNote: "Time to reflect, recharge, and enjoy calm company."
+  };
+}
+function createChatController({
+  state,
+  api,
+  onAction,
+  onConversationUpdated,
+  onToast
+}) {
+  const els = {
+    chatScroll: document.getElementById("chat-scroll"),
+    messagesList: document.getElementById("messages-list"),
+    welcomeStage: document.getElementById("welcome-stage"),
+    promptStarters: document.getElementById("prompt-starters"),
+    chatForm: document.getElementById("chat-form"),
+    chatInput: document.getElementById("chat-input"),
+    sendBtn: document.getElementById("send-btn"),
+    voiceBtn: document.getElementById("voice-input-btn"),
+    personaSelect: document.getElementById("persona-select"),
+    moodChips: document.getElementById("mood-chips"),
+    checkinStatus: document.getElementById("buddy-checkin-status"),
+    conversationList: document.getElementById("conversation-list"),
+    newChatBtn: document.getElementById("new-chat-btn")
+  };
+
+  let isSending = false;
+
+  function scrollToBottom() {
+    requestAnimationFrame(() => {
+      els.chatScroll.scrollTop = els.chatScroll.scrollHeight;
+    });
+  }
+
+  function renderConversationsSidebar() {
+    els.conversationList.innerHTML = "";
+    if (!state.conversations.length) {
+      const empty = document.createElement("div");
+      empty.className = "conv-item";
+      empty.style.opacity = "0.6";
+      empty.style.cursor = "default";
+      empty.textContent = "No chats yet — say hi!";
+      els.conversationList.appendChild(empty);
+      return;
+    }
+
+    for (const conv of state.conversations) {
+      const item = document.createElement("div");
+      item.className = `conv-item${conv.id === state.activeConversationId ? " active" : ""}`;
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "conv-title";
+      titleSpan.textContent = conv.title || "New Conversation";
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "conv-delete-btn";
+      delBtn.title = "Delete chat";
+      delBtn.textContent = "✕";
+      delBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        await api.deleteConversation(conv.id);
+        state.conversations = state.conversations.filter((c) => c.id !== conv.id);
+        if (state.activeConversationId === conv.id) {
+          state.activeConversationId = null;
+          renderActiveConversation();
+        }
+        renderConversationsSidebar();
+        onToast("Conversation deleted");
+      });
+
+      item.appendChild(titleSpan);
+      item.appendChild(delBtn);
+      item.addEventListener("click", () => {
+        state.activeConversationId = conv.id;
+        renderConversationsSidebar();
+        renderActiveConversation();
+      });
+
+      els.conversationList.appendChild(item);
+    }
+  }
+
+  function buildMessageRow(msg, isLastAssistant = false) {
+    const row = document.createElement("div");
+    row.className = `message-row ${msg.role}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = `msg-avatar ${msg.role === "assistant" ? "assistant-avatar" : "user-avatar"}`;
+    if (msg.role === "assistant") {
+      avatar.innerHTML = '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWluYUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjU2IiB5Mj0iNTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1bWluYUdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45NSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNhNWI0ZmMiIHN0b3Atb3BhY2l0eT0iMC40IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMCIgLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE4IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI0IiBmaWxsPSJ1cmwoI2x1bWluYUdsb3cpIiAvPgogIDxwYXRoIGQ9Ik0zMiAxMEMzNC4yIDIxLjggNDIuMiAyOS44IDU0IDMyQzQyLjIgMzQuMiAzNC4yIDQyLjIgMzIgNTRDMjkuOCA0Mi4yIDIxLjggMzQuMiAxMCAzMkMyMS44IDI5LjggMjkuOCAyMS44IDMyIDEwWiIgZmlsbD0idXJsKCNsdW1pbmFHcmFkKSIgLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZmZmZmZmIiAvPgo8L3N2Zz4K" alt="Lumina" />';
+    } else {
+      avatar.textContent = (state.profile.username || "F").charAt(0).toUpperCase();
+    }
+
+    const content = document.createElement("div");
+    content.className = "msg-content";
+
+    const header = document.createElement("div");
+    header.className = "msg-header";
+    const sender = document.createElement("span");
+    sender.className = "msg-sender";
+    sender.textContent = msg.role === "assistant" ? "Lumina" : state.profile.username || "You";
+    header.appendChild(sender);
+
+    const body = document.createElement("div");
+    body.className = "msg-body";
+    body.innerHTML =
+      msg.role === "assistant" ? renderMarkdown(msg.content) : renderMarkdown(msg.content);
+
+    // Wire copy buttons on code blocks
+    body.querySelectorAll("[data-copy-code]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const codeText = btn.closest(".code-block-wrap")?.querySelector("code")?.textContent || "";
+        await navigator.clipboard?.writeText(codeText).catch(() => {});
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1400);
+      });
+    });
+
+    content.appendChild(header);
+    content.appendChild(body);
+
+    if (Array.isArray(msg.actions) && msg.actions.length) {
+      const actionBar = document.createElement("div");
+      actionBar.className = "msg-action-pills";
+      for (const act of msg.actions) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inline-launch-btn";
+        btn.textContent = act.label;
+        btn.addEventListener("click", () => onAction(act));
+        actionBar.appendChild(btn);
+      }
+      content.appendChild(actionBar);
+    }
+
+    if (msg.role === "assistant") {
+      const tools = document.createElement("div");
+      tools.className = "msg-footer-tools";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "msg-tool-btn";
+      copyBtn.textContent = "Copy reply";
+      copyBtn.addEventListener("click", async () => {
+        await navigator.clipboard?.writeText(msg.content).catch(() => {});
+        onToast("Reply copied to clipboard");
+      });
+      tools.appendChild(copyBtn);
+
+      if (isLastAssistant) {
+        const regenBtn = document.createElement("button");
+        regenBtn.type = "button";
+        regenBtn.className = "msg-tool-btn";
+        regenBtn.textContent = "↻ Regenerate";
+        regenBtn.addEventListener("click", () => {
+          const conv = state.conversations.find((c) => c.id === state.activeConversationId);
+          const lastUser = [...(conv?.messages || [])].reverse().find((m) => m.role === "user");
+          if (lastUser) {
+            sendMessage(lastUser.content);
+          }
+        });
+        tools.appendChild(regenBtn);
+      }
+
+      content.appendChild(tools);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(content);
+    return row;
+  }
+
+  function renderActiveConversation() {
+    const conv = state.conversations.find((c) => c.id === state.activeConversationId) || null;
+    els.messagesList.innerHTML = "";
+
+    const hasMessages = Boolean(conv && conv.messages && conv.messages.length);
+    els.promptStarters.classList.toggle("hidden", hasMessages);
+
+    if (!hasMessages) {
+      return;
+    }
+
+    const msgs = conv.messages;
+    msgs.forEach((msg, idx) => {
+      const isLastAssistant = msg.role === "assistant" && idx === msgs.length - 1;
+      els.messagesList.appendChild(buildMessageRow(msg, isLastAssistant));
+    });
+    scrollToBottom();
+  }
+
+  function appendTypingRow() {
+    const row = document.createElement("div");
+    row.className = "message-row assistant";
+    row.innerHTML = `
+      <div class="msg-avatar assistant-avatar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWluYUdyYWQiIHgxPSI4IiB5MT0iOCIgeDI9IjU2IiB5Mj0iNTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1bWluYUdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC45NSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiNhNWI0ZmMiIHN0b3Atb3BhY2l0eT0iMC40IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiIHN0b3Atb3BhY2l0eT0iMCIgLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE4IiBmaWxsPSIjMGYxNzJhIiAvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI0IiBmaWxsPSJ1cmwoI2x1bWluYUdsb3cpIiAvPgogIDxwYXRoIGQ9Ik0zMiAxMEMzNC4yIDIxLjggNDIuMiAyOS44IDU0IDMyQzQyLjIgMzQuMiAzNC4yIDQyLjIgMzIgNTRDMjkuOCA0Mi4yIDIxLjggMzQuMiAxMCAzMkMyMS44IDI5LjggMjkuOCAyMS44IDMyIDEwWiIgZmlsbD0idXJsKCNsdW1pbmFHcmFkKSIgLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZmZmZmZmIiAvPgo8L3N2Zz4K" alt="Lumina" /></div>
+      <div class="msg-content">
+        <div class="msg-header"><span class="msg-sender">Lumina</span></div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+    `;
+    els.messagesList.appendChild(row);
+    scrollToBottom();
+    return row;
+  }
+
+  async function animateAssistantStream(msg) {
+    const row = buildMessageRow({ ...msg, content: "" }, true);
+    const body = row.querySelector(".msg-body");
+    els.messagesList.appendChild(row);
+
+    const words = String(msg.content || "").split(/(\s+)/);
+    let current = "";
+    const stepSize = Math.max(2, Math.ceil(words.length / 26));
+
+    for (let i = 0; i < words.length; i += stepSize) {
+      current += words.slice(i, i + stepSize).join("");
+      body.innerHTML = renderMarkdown(current);
+      scrollToBottom();
+      await new Promise((r) => setTimeout(r, 16));
+    }
+
+    // Re-render final full row cleanly so code copy buttons and actions attach properly
+    row.replaceWith(buildMessageRow(msg, true));
+    scrollToBottom();
+  }
+
+  async function sendMessage(rawText) {
+    const text = String(rawText || "").trim();
+    if (!text || isSending) return;
+    isSending = true;
+    els.sendBtn.disabled = true;
+    els.promptStarters.classList.add("hidden");
+
+    const tempUserMsg = { role: "user", content: text };
+    els.messagesList.appendChild(buildMessageRow(tempUserMsg));
+    const typingRow = appendTypingRow();
+
+    try {
+      const apiKey = localStorage.getItem("lumina_api_key") || "";
+      const model = localStorage.getItem("lumina_model") || "";
+      const res = await api.sendChat({
+        conversationId: state.activeConversationId,
+        message: text,
+        persona: state.profile.persona,
+        provider: state.profile.provider,
+        apiKey,
+        model
+      });
+
+      typingRow.remove();
+
+      if (res.warning) {
+        onToast(res.warning);
+      }
+
+      const conv = res.conversation;
+      state.activeConversationId = conv.id;
+      const idx = state.conversations.findIndex((c) => c.id === conv.id);
+      if (idx >= 0) {
+        state.conversations[idx] = conv;
+      } else {
+        state.conversations.unshift(conv);
+      }
+
+      renderConversationsSidebar();
+      await animateAssistantStream(res.assistantMessage);
+      onConversationUpdated();
+    } catch (err) {
+      typingRow.remove();
+      onToast(err.message || "Could not send message");
+    } finally {
+      isSending = false;
+      els.sendBtn.disabled = false;
+    }
+  }
+
+  function syncMoodUI() {
+    const todayMood = state.todayCheckIn?.mood || null;
+    els.moodChips.querySelectorAll(".mood-chip").forEach((chip) => {
+      chip.classList.toggle("selected", chip.dataset.mood === todayMood);
+    });
+    if (todayMood) {
+      els.checkinStatus.textContent = `Checked in today as "${todayMood}". Feel free to share more anytime!`;
+    } else {
+      els.checkinStatus.textContent =
+        "Tap how you're feeling today or chat freely below — I'm always here for you!";
+    }
+  }
+
+  function bindEvents() {
+    els.chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = els.chatInput.value;
+      if (!val.trim()) return;
+      els.chatInput.value = "";
+      els.chatInput.style.height = "auto";
+      sendMessage(val);
+    });
+
+    els.chatInput.addEventListener("input", () => {
+      els.chatInput.style.height = "auto";
+      els.chatInput.style.height = `${Math.min(els.chatInput.scrollHeight, 160)}px`;
+    });
+
+    els.chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        els.chatForm.requestSubmit();
+      }
+    });
+
+    els.promptStarters.querySelectorAll(".starter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        sendMessage(pill.dataset.prompt);
+      });
+    });
+
+    els.newChatBtn.addEventListener("click", () => {
+      state.activeConversationId = null;
+      renderConversationsSidebar();
+      renderActiveConversation();
+      onAction({ type: "switch_view", view: "chat" });
+      els.chatInput.focus();
+    });
+
+    els.personaSelect.addEventListener("change", async () => {
+      const persona = els.personaSelect.value;
+      state.profile.persona = persona;
+      await api.updateProfile({ persona });
+      onToast(`Switched mode to ${els.personaSelect.options[els.personaSelect.selectedIndex].text}`);
+    });
+
+    els.moodChips.querySelectorAll(".mood-chip").forEach((chip) => {
+      chip.addEventListener("click", async () => {
+        const mood = chip.dataset.mood;
+        const emoji = chip.dataset.emoji;
+        const result = await api.submitCheckIn({ mood });
+        state.todayCheckIn = result.entry;
+        state.streak = result.streak;
+        if (!state.recentCheckIns.some((c) => c.dateKey === result.entry.dateKey)) {
+          state.recentCheckIns.unshift(result.entry);
+        } else {
+          state.recentCheckIns = state.recentCheckIns.map((c) =>
+            c.dateKey === result.entry.dateKey ? result.entry : c
+          );
+        }
+        syncMoodUI();
+        onConversationUpdated();
+
+        // Also show interactive buddy response right in the message feed
+        const replyText = chip.dataset.reply || `${emoji} I'm ${mood.toLowerCase()} today!`;
+        await sendMessage(replyText);
+      });
+    });
+
+    // Optional Voice Input
+    els.voiceBtn.addEventListener("click", () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        onToast("Voice dictation is not supported in this browser.");
+        return;
+      }
+      const recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      onToast("Listening... speak now");
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || "";
+        if (transcript) {
+          els.chatInput.value = `${els.chatInput.value} ${transcript}`.trim();
+          els.chatInput.focus();
+        }
+      };
+      recognition.onerror = () => {
+        onToast("Could not capture voice input.");
+      };
+      recognition.start();
+    });
+  }
+
+  bindEvents();
+
+  return {
+    renderConversationsSidebar,
+    renderActiveConversation,
+    syncMoodUI,
+    sendMessage
+  };
+}
+
+/**
+ * Lumina Premium Music & Soundscapes Studio
+ * Synthesizes 6 distinct, warm, studio-textured ambient/lo-fi/meditation tracks
+ * completely offline using Web Audio API (with soft reverb, lowpass warmth,
+ * generative chords/melodies, nature layer mixer, visualizer, and local audio support).
+ */
+const PREMIUM_TRACKS = [
+  {
+    id: "midnight-aurora",
+    title: "Midnight Aurora",
+    subtitle: "Deep Space Ambient • Ethereal Fmaj9 Pads & Starlight Bells",
+    tag: "Ambient",
+    icon: "🌌",
+    tempoMs: 3600,
+    chords: [
+      [174.61, 220.0, 261.63, 329.63, 392.0],
+      [146.83, 220.0, 261.63, 329.63],
+      [116.54, 174.61, 220.0, 293.66],
+      [130.81, 196.0, 261.63, 349.23]
+    ],
+    scale: [523.25, 587.33, 659.25, 783.99, 880.0],
+    style: "aurora"
+  },
+  {
+    id: "kyoto-rain",
+    title: "Kyoto Rain & Lo-Fi Piano",
+    subtitle: "Warm Felt Rhodes Chords • Gentle Rain Ambience",
+    tag: "Lo-Fi Chill",
+    icon: "🌧️",
+    tempoMs: 2800,
+    chords: [
+      [164.81, 246.94, 293.66, 392.0],
+      [130.81, 196.0, 246.94, 329.63],
+      [110.0, 196.0, 246.94, 329.63],
+      [146.83, 220.0, 261.63, 329.63]
+    ],
+    scale: [392.0, 440.0, 493.88, 587.33, 659.25],
+    style: "lofi",
+    autoRain: 0.28
+  },
+  {
+    id: "chakra-432",
+    title: "432Hz Chakra Solitude",
+    subtitle: "Harmonic Singing Bowls • Deep Meditation Resonance",
+    tag: "432Hz Meditate",
+    icon: "🪷",
+    tempoMs: 4400,
+    chords: [
+      [108.0, 216.0, 432.0],
+      [144.0, 216.0, 324.0, 432.0],
+      [108.0, 162.0, 324.0, 648.0]
+    ],
+    scale: [432.0, 540.0, 648.0, 864.0],
+    style: "bowl"
+  },
+  {
+    id: "oceanic-twilight",
+    title: "Oceanic Twilight",
+    subtitle: "Coastal Surf Swells • Soft Pentatonic Harp",
+    tag: "Ocean Calm",
+    icon: "🌊",
+    tempoMs: 3200,
+    chords: [
+      [146.83, 220.0, 293.66, 349.23],
+      [130.81, 196.0, 261.63, 329.63],
+      [116.54, 174.61, 233.08, 293.66],
+      [130.81, 196.0, 261.63, 392.0]
+    ],
+    scale: [293.66, 349.23, 392.0, 440.0, 523.25, 587.33],
+    style: "harp",
+    autoOcean: 0.35
+  },
+  {
+    id: "forest-dew",
+    title: "Forest Morning Dew",
+    subtitle: "Warm Marimba Arpeggios • Crystalline Wind Chimes",
+    tag: "Nature",
+    icon: "🌿",
+    tempoMs: 2600,
+    chords: [
+      [130.81, 196.0, 261.63, 329.63],
+      [174.61, 220.0, 261.63, 392.0],
+      [164.81, 246.94, 329.63, 392.0],
+      [146.83, 220.0, 293.66, 349.23]
+    ],
+    scale: [523.25, 659.25, 783.99, 880.0, 1046.5],
+    style: "marimba"
+  },
+  {
+    id: "focus-flow",
+    title: "Focus Alpha Flow",
+    subtitle: "10Hz Alpha Shimmer • Steady Study & Deep Work Pulse",
+    tag: "Deep Focus",
+    icon: "✨",
+    tempoMs: 2400,
+    chords: [
+      [110.0, 164.81, 220.0, 329.63],
+      [130.81, 196.0, 261.63, 329.63],
+      [146.83, 220.0, 293.66, 349.23],
+      [164.81, 246.94, 329.63, 392.0]
+    ],
+    scale: [440.0, 523.25, 587.33, 659.25, 783.99],
+    style: "focus"
+  }
+];
+function createMusicStudio({ onNavigateToMusic, onToast }) {
+  const els = {
+    tracksGrid: document.getElementById("tracks-grid"),
+    playBtn: document.getElementById("music-play-btn"),
+    prevBtn: document.getElementById("music-prev-btn"),
+    nextBtn: document.getElementById("music-next-btn"),
+    title: document.getElementById("music-current-title"),
+    subtitle: document.getElementById("music-current-subtitle"),
+    statusBadge: document.getElementById("music-status-badge"),
+    disc: document.getElementById("music-disc"),
+    visualizer: document.getElementById("music-visualizer"),
+    volumeSlider: document.getElementById("master-volume"),
+    volumeVal: document.getElementById("master-volume-val"),
+    rainSlider: document.getElementById("rain-layer"),
+    rainVal: document.getElementById("rain-layer-val"),
+    hearthSlider: document.getElementById("hearth-layer"),
+    hearthVal: document.getElementById("hearth-layer-val"),
+    sleepSelect: document.getElementById("sleep-timer-select"),
+    customAudioInput: document.getElementById("custom-audio-input"),
+    miniPlayer: document.getElementById("mini-player"),
+    miniTitle: document.getElementById("mini-track-title"),
+    miniMeta: document.getElementById("mini-track-meta"),
+    miniPlayBtn: document.getElementById("mini-play-btn"),
+    miniPrevBtn: document.getElementById("mini-prev-btn"),
+    miniNextBtn: document.getElementById("mini-next-btn"),
+    miniOpenBtn: document.getElementById("mini-open-studio-btn"),
+    miniCloseBtn: document.getElementById("mini-close-btn"),
+    topbarMusicBtn: document.getElementById("topbar-music-btn"),
+    topbarMusicLabel: document.getElementById("topbar-music-label"),
+    topbarEqBars: document.getElementById("topbar-eq-bars"),
+    sidebarMusicBadge: document.getElementById("sidebar-music-badge")
+  };
+
+  const tracks = [...PREMIUM_TRACKS];
+  let currentTrackIndex = 0;
+  let isPlaying = false;
+  let miniBarDismissed = false;
+  let chordStep = 0;
+  let schedulerTimer = null;
+  let melodyTimer = null;
+  let sleepTimeout = null;
+  let animFrameId = null;
+
+  // Web Audio nodes
+  let ctx = null;
+  let masterGain = null;
+  let musicBus = null;
+  let analyser = null;
+  let reverbNode = null;
+  let rainGain = null;
+  let oceanGain = null;
+  let binauralNodes = [];
+  let customAudioEl = null;
+  let customMediaSrc = null;
+
+  function ensureAudioContext() {
+    if (ctx) {
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctx = new AudioCtx();
+
+    masterGain = ctx.createGain();
+    masterGain.gain.value = Number(els.volumeSlider.value) / 100 * 0.75;
+
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 64;
+    analyser.smoothingTimeConstant = 0.84;
+
+    musicBus = ctx.createBiquadFilter();
+    musicBus.type = "lowpass";
+    musicBus.frequency.value = 2100;
+
+    // Algorithmic soft stereo reverb
+    reverbNode = ctx.createConvolver();
+    reverbNode.buffer = buildReverbImpulse(ctx, 3.2, 2.5);
+    const reverbGain = ctx.createGain();
+    reverbGain.gain.value = 0.42;
+
+    musicBus.connect(masterGain);
+    musicBus.connect(reverbNode);
+    reverbNode.connect(reverbGain);
+    reverbGain.connect(masterGain);
+
+    masterGain.connect(analyser);
+    analyser.connect(ctx.destination);
+
+    setupNatureNoiseLayers();
+    startVisualizerLoop();
+    return ctx;
+  }
+
+  function buildReverbImpulse(audioCtx, durationSec, decay) {
+    const length = Math.floor(audioCtx.sampleRate * durationSec);
+    const impulse = audioCtx.createBuffer(2, length, audioCtx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      for (let i = 0; i < length; i++) {
+        const env = Math.pow(1 - i / length, decay);
+        data[i] = (Math.random() * 2 - 1) * env * 0.5;
+      }
+    }
+    return impulse;
+  }
+
+  function createPinkNoiseBuffer(audioCtx, seconds = 4) {
+    const length = audioCtx.sampleRate * seconds;
+    const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+    const output = buffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+      b6 = white * 0.115926;
+    }
+    return buffer;
+  }
+
+  function setupNatureNoiseLayers() {
+    const noiseBuf = createPinkNoiseBuffer(ctx, 5);
+
+    // Rain layer (bandpass-filtered soft hiss)
+    const rainSrc = ctx.createBufferSource();
+    rainSrc.buffer = noiseBuf;
+    rainSrc.loop = true;
+    const rainFilter = ctx.createBiquadFilter();
+    rainFilter.type = "bandpass";
+    rainFilter.frequency.value = 1350;
+    rainFilter.Q.value = 0.7;
+    rainGain = ctx.createGain();
+    rainGain.gain.value = (Number(els.rainSlider.value) / 100) * 0.38;
+    rainSrc.connect(rainFilter);
+    rainFilter.connect(rainGain);
+    rainGain.connect(masterGain);
+    rainSrc.start();
+
+    // Ocean / Breeze swell layer (LFO-modulated lowpass noise)
+    const oceanSrc = ctx.createBufferSource();
+    oceanSrc.buffer = noiseBuf;
+    oceanSrc.loop = true;
+    const oceanFilter = ctx.createBiquadFilter();
+    oceanFilter.type = "lowpass";
+    oceanFilter.frequency.value = 520;
+    const oceanSwell = ctx.createGain();
+    oceanSwell.gain.value = 0.55;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.12;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.35;
+    lfo.connect(lfoGain);
+    lfoGain.connect(oceanSwell.gain);
+
+    oceanGain = ctx.createGain();
+    oceanGain.gain.value = (Number(els.hearthSlider.value) / 100) * 0.5;
+    oceanSrc.connect(oceanFilter);
+    oceanFilter.connect(oceanSwell);
+    oceanSwell.connect(oceanGain);
+    oceanGain.connect(masterGain);
+    oceanSrc.start();
+    lfo.start();
+  }
+
+  function playPadChord(freqs, durationSec, style) {
+    if (!ctx || !isPlaying) return;
+    const now = ctx.currentTime;
+    const attack = style === "bowl" ? 1.4 : 0.9;
+    const release = durationSec * 0.65;
+
+    freqs.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const voiceGain = ctx.createGain();
+
+      osc.type = style === "lofi" || style === "marimba" ? "triangle" : "sine";
+      osc2.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 1.0025, now); // subtle warm chorus detune
+
+      const peak = (style === "bowl" ? 0.08 : 0.055) / Math.sqrt(freqs.length);
+      voiceGain.gain.setValueAtTime(0.0001, now);
+      voiceGain.gain.linearRampToValueAtTime(peak, now + attack);
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + release);
+
+      osc.connect(voiceGain);
+      osc2.connect(voiceGain);
+      voiceGain.connect(musicBus);
+
+      osc.start(now + idx * 0.04);
+      osc2.start(now + idx * 0.04);
+      osc.stop(now + durationSec + release + 0.1);
+      osc2.stop(now + durationSec + release + 0.1);
+    });
+  }
+
+  function playMelodyPluck(freq, style) {
+    if (!ctx || !isPlaying) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = style === "marimba" || style === "harp" ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    const decay = style === "bowl" ? 2.8 : style === "aurora" ? 2.1 : 1.25;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.055, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+    osc.connect(gain);
+    gain.connect(musicBus);
+    osc.start(now);
+    osc.stop(now + decay + 0.05);
+  }
+
+  function clearProceduralLoops() {
+    if (schedulerTimer) {
+      clearInterval(schedulerTimer);
+      schedulerTimer = null;
+    }
+    if (melodyTimer) {
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+    }
+    binauralNodes.forEach((n) => {
+      try { n.stop(); } catch {}
+    });
+    binauralNodes = [];
+  }
+
+  function startFocusAlphaLayer() {
+    if (!ctx) return;
+    const leftOsc = ctx.createOscillator();
+    const rightOsc = ctx.createOscillator();
+    const g = ctx.createGain();
+    g.gain.value = 0.015;
+    leftOsc.frequency.value = 200;
+    rightOsc.frequency.value = 210; // gentle 10Hz alpha resonance
+    leftOsc.connect(g);
+    rightOsc.connect(g);
+    g.connect(musicBus);
+    leftOsc.start();
+    rightOsc.start();
+    binauralNodes.push(leftOsc, rightOsc);
+  }
+
+  function startPlayback() {
+    ensureAudioContext();
+    clearProceduralLoops();
+
+    const track = tracks[currentTrackIndex];
+    isPlaying = true;
+    miniBarDismissed = false;
+    chordStep = 0;
+
+    if (customAudioEl) {
+      customAudioEl.pause();
+    }
+
+    if (track.isCustom && track.objectUrl) {
+      if (!customAudioEl) {
+        customAudioEl = new Audio();
+        customAudioEl.loop = true;
+        customMediaSrc = ctx.createMediaElementSource(customAudioEl);
+        customMediaSrc.connect(masterGain);
+      }
+      customAudioEl.src = track.objectUrl;
+      customAudioEl.play().catch(() => {});
+    } else {
+      // Apply recommended subtle ambient texture defaults if sliders are at 0
+      if (track.autoRain && Number(els.rainSlider.value) === 0) {
+        els.rainSlider.value = String(Math.round(track.autoRain * 100));
+        els.rainVal.textContent = `${els.rainSlider.value}%`;
+        if (rainGain) rainGain.gain.value = track.autoRain * 0.38;
+      }
+      if (track.autoOcean && Number(els.hearthSlider.value) === 0) {
+        els.hearthSlider.value = String(Math.round(track.autoOcean * 100));
+        els.hearthVal.textContent = `${els.hearthSlider.value}%`;
+        if (oceanGain) oceanGain.gain.value = track.autoOcean * 0.5;
+      }
+
+      if (track.style === "focus") {
+        startFocusAlphaLayer();
+      }
+
+      const playStep = () => {
+        if (!isPlaying) return;
+        const chord = track.chords[chordStep % track.chords.length];
+        playPadChord(chord, track.tempoMs / 1000, track.style);
+        chordStep += 1;
+      };
+
+      playStep();
+      schedulerTimer = setInterval(playStep, track.tempoMs);
+
+      melodyTimer = setInterval(() => {
+        if (!isPlaying || Math.random() < 0.25) return;
+        const note = track.scale[Math.floor(Math.random() * track.scale.length)];
+        playMelodyPluck(note, track.style);
+      }, Math.round(track.tempoMs / 3));
+    }
+
+    syncUI();
+  }
+
+  function pausePlayback() {
+    isPlaying = false;
+    clearProceduralLoops();
+    if (customAudioEl) {
+      customAudioEl.pause();
+    }
+    syncUI();
+  }
+
+  function togglePlayback() {
+    if (isPlaying) pausePlayback();
+    else startPlayback();
+  }
+
+  function playTrackById(trackId) {
+    const idx = tracks.findIndex((t) => t.id === trackId);
+    if (idx >= 0) {
+      currentTrackIndex = idx;
+      startPlayback();
+      onToast(`Playing "${tracks[idx].title}"`);
+    }
+  }
+
+  function nextTrack() {
+    currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+    if (isPlaying) startPlayback();
+    else syncUI();
+  }
+
+  function prevTrack() {
+    currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+    if (isPlaying) startPlayback();
+    else syncUI();
+  }
+
+  function startVisualizerLoop() {
+    const canvas = els.visualizer;
+    if (!canvas) return;
+    const c = canvas.getContext("2d");
+    const bins = new Uint8Array(analyser.frequencyBinCount);
+
+    const draw = () => {
+      animFrameId = requestAnimationFrame(draw);
+      const w = canvas.width;
+      const h = canvas.height;
+      c.clearRect(0, 0, w, h);
+
+      analyser.getByteFrequencyData(bins);
+      const barCount = 32;
+      const barW = w / barCount;
+
+      for (let i = 0; i < barCount; i++) {
+        const val = isPlaying ? bins[i % bins.length] / 255 : 0.06;
+        const barH = Math.max(4, val * (h - 16));
+        const x = i * barW + 3;
+        const y = h - barH - 6;
+
+        const grad = c.createLinearGradient(0, y, 0, h);
+        grad.addColorStop(0, "#38bdf8");
+        grad.addColorStop(0.55, "#818cf8");
+        grad.addColorStop(1, "#f472b6");
+
+        c.fillStyle = grad;
+        c.beginPath();
+        c.roundRect(x, y, Math.max(4, barW - 6), barH, 4);
+        c.fill();
+      }
+    };
+    if (!animFrameId) draw();
+  }
+
+  function renderTrackCards() {
+    els.tracksGrid.innerHTML = "";
+    tracks.forEach((track, idx) => {
+      const card = document.createElement("div");
+      card.className = `track-card${idx === currentTrackIndex ? " active" : ""}`;
+      card.innerHTML = `
+        <div class="track-card-top">
+          <span class="track-icon">${track.icon}</span>
+          <span class="track-tag">${track.tag}</span>
+        </div>
+        <h4>${track.title}</h4>
+        <p>${track.subtitle}</p>
+      `;
+      card.addEventListener("click", () => {
+        currentTrackIndex = idx;
+        startPlayback();
+      });
+      els.tracksGrid.appendChild(card);
+    });
+  }
+
+  function syncUI() {
+    const track = tracks[currentTrackIndex];
+    els.title.textContent = track.title;
+    els.subtitle.textContent = track.subtitle;
+    els.statusBadge.textContent = isPlaying ? "Now Playing" : "Paused";
+    els.playBtn.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+    els.disc.classList.toggle("spinning", isPlaying);
+
+    els.miniTitle.textContent = track.title;
+    els.miniMeta.textContent = isPlaying ? "Playing • Lumina Soundscapes" : "Paused";
+    els.miniPlayBtn.textContent = isPlaying ? "Pause" : "Play";
+    els.miniPlayer.classList.toggle("hidden", miniBarDismissed || (!isPlaying && !ctx));
+
+    els.topbarMusicLabel.textContent = isPlaying ? track.title : "Premium Music";
+    els.topbarEqBars.classList.toggle("playing", isPlaying);
+    els.sidebarMusicBadge.classList.toggle("hidden", !isPlaying);
+
+    renderTrackCards();
+  }
+
+  function bindEvents() {
+    els.playBtn.addEventListener("click", togglePlayback);
+    els.miniPlayBtn.addEventListener("click", togglePlayback);
+    els.prevBtn.addEventListener("click", prevTrack);
+    els.miniPrevBtn.addEventListener("click", prevTrack);
+    els.nextBtn.addEventListener("click", nextTrack);
+    els.miniNextBtn.addEventListener("click", nextTrack);
+
+    els.miniOpenBtn.addEventListener("click", onNavigateToMusic);
+    els.miniCloseBtn.addEventListener("click", () => {
+      miniBarDismissed = true;
+      pausePlayback();
+    });
+    els.topbarMusicBtn.addEventListener("click", onNavigateToMusic);
+
+    els.volumeSlider.addEventListener("input", () => {
+      const pct = Number(els.volumeSlider.value);
+      els.volumeVal.textContent = `${pct}%`;
+      if (masterGain && ctx) {
+        masterGain.gain.setTargetAtTime((pct / 100) * 0.75, ctx.currentTime, 0.05);
+      }
+    });
+
+    els.rainSlider.addEventListener("input", () => {
+      const pct = Number(els.rainSlider.value);
+      els.rainVal.textContent = `${pct}%`;
+      if (rainGain && ctx) {
+        rainGain.gain.setTargetAtTime((pct / 100) * 0.38, ctx.currentTime, 0.05);
+      }
+    });
+
+    els.hearthSlider.addEventListener("input", () => {
+      const pct = Number(els.hearthSlider.value);
+      els.hearthVal.textContent = `${pct}%`;
+      if (oceanGain && ctx) {
+        oceanGain.gain.setTargetAtTime((pct / 100) * 0.5, ctx.currentTime, 0.05);
+      }
+    });
+
+    els.sleepSelect.addEventListener("change", () => {
+      if (sleepTimeout) {
+        clearTimeout(sleepTimeout);
+        sleepTimeout = null;
+      }
+      const mins = Number(els.sleepSelect.value);
+      if (mins > 0) {
+        sleepTimeout = setTimeout(() => {
+          pausePlayback();
+          els.sleepSelect.value = "0";
+          onToast("Sleep timer finished — sweet rest ✨");
+        }, mins * 60 * 1000);
+        onToast(`Sleep timer set for ${mins} minutes`);
+      }
+    });
+
+    els.customAudioInput.addEventListener("change", () => {
+      const file = els.customAudioInput.files?.[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      const customTrack = {
+        id: `custom-${Date.now()}`,
+        title: file.name.replace(/\.[^/.]+$/, ""),
+        subtitle: "Your Local Audio Track",
+        tag: "My Music",
+        icon: "🎧",
+        isCustom: true,
+        objectUrl
+      };
+      tracks.unshift(customTrack);
+      currentTrackIndex = 0;
+      startPlayback();
+      onToast(`Added "${customTrack.title}"`);
+    });
+  }
+
+  bindEvents();
+  syncUI();
+
+  return {
+    playTrackById,
+    togglePlayback,
+    syncUI
+  };
+}
+
+/**
+ * Lumina Mind-Relaxing Games Suite
+ * 1. Cosmic Breath (4-7-8 / Box / Coherent Breathing Orb)
+ * 2. Zen Ripple Pond (Interactive water ripples, drifting koi, floating lotus petals)
+ * 3. Serenity Pop (Bioluminescent rising bubbles with pentatonic chimes)
+ * 4. Mindful Memory Bloom (Untimed peaceful 4x4 card matching puzzle)
+ */
+
+const PENTATONIC = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+function createGamesStudio() {
+  const sfxToggle = document.getElementById("game-sfx-toggle");
+  const tabs = document.querySelectorAll(".game-tab");
+  const panels = document.querySelectorAll(".game-panel");
+
+  let sfxCtx = null;
+  let activeGame = "breathing";
+
+  function playGentleChime(freq, duration = 0.65, volume = 0.05) {
+    if (!sfxToggle.checked) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!sfxCtx) sfxCtx = new AudioCtx();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+
+      const now = sfxCtx.currentTime;
+      const osc = sfxCtx.createOscillator();
+      const gain = sfxCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(sfxCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.04);
+    } catch {
+      // Ignore audio errors if autoplay policy restricts sound before gesture
+    }
+  }
+
+  /* =====================================================
+     GAME 1: COSMIC BREATH
+     ===================================================== */
+  const breath = (() => {
+    const orb = document.getElementById("breath-orb");
+    const phaseEl = document.getElementById("breath-phase");
+    const timerEl = document.getElementById("breath-timer");
+    const captionEl = document.getElementById("breath-caption");
+    const selectEl = document.getElementById("breath-pattern-select");
+    const toggleBtn = document.getElementById("breath-toggle-btn");
+    const cyclesEl = document.getElementById("breath-cycles");
+
+    const PATTERNS = {
+      "478": [
+        { label: "Inhale", sec: 4, scale: 1.38, freq: 392.0, caption: "Breathe in gently through your nose..." },
+        { label: "Hold", sec: 7, scale: 1.4, freq: 523.25, caption: "Hold softly without tension..." },
+        { label: "Exhale", sec: 8, scale: 0.85, freq: 329.63, caption: "Release slowly through your mouth..." }
+      ],
+      box: [
+        { label: "Inhale", sec: 4, scale: 1.36, freq: 392.0, caption: "Steady breath in..." },
+        { label: "Hold", sec: 4, scale: 1.38, freq: 440.0, caption: "Quiet pause at the top..." },
+        { label: "Exhale", sec: 4, scale: 0.86, freq: 329.63, caption: "Smooth breath out..." },
+        { label: "Rest", sec: 4, scale: 0.86, freq: 293.66, caption: "Rest in stillness..." }
+      ],
+      coherent: [
+        { label: "Inhale", sec: 5, scale: 1.38, freq: 432.0, caption: "Slow heart-centered inhale..." },
+        { label: "Exhale", sec: 5, scale: 0.86, freq: 324.0, caption: "Soft effortless exhale..." }
+      ]
+    };
+
+    let running = false;
+    let phaseIndex = 0;
+    let remaining = 0;
+    let cycles = 0;
+    let intervalId = null;
+
+    function applyPhase() {
+      const steps = PATTERNS[selectEl.value] || PATTERNS["478"];
+      const step = steps[phaseIndex % steps.length];
+      remaining = step.sec;
+      phaseEl.textContent = step.label;
+      timerEl.textContent = `${remaining}s`;
+      captionEl.textContent = step.caption;
+      orb.style.transitionDuration = `${step.sec}s`;
+      orb.style.transform = `scale(${step.scale})`;
+      playGentleChime(step.freq, 0.9, 0.045);
+    }
+
+    function stop() {
+      running = false;
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      toggleBtn.textContent = "Start Breathing";
+      phaseEl.textContent = "Ready";
+      timerEl.textContent = "Tap Start";
+      captionEl.textContent = "Choose a breathing rhythm and follow the glowing orb.";
+      orb.style.transitionDuration = "0.6s";
+      orb.style.transform = "scale(1)";
+    }
+
+    function start() {
+      running = true;
+      phaseIndex = 0;
+      toggleBtn.textContent = "Pause Breathing";
+      applyPhase();
+
+      intervalId = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          timerEl.textContent = `${remaining}s`;
+          return;
+        }
+        const steps = PATTERNS[selectEl.value] || PATTERNS["478"];
+        phaseIndex += 1;
+        if (phaseIndex >= steps.length) {
+          phaseIndex = 0;
+          cycles += 1;
+          cyclesEl.textContent = String(cycles);
+        }
+        applyPhase();
+      }, 1000);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (running) stop();
+      else start();
+    });
+
+    selectEl.addEventListener("change", () => {
+      if (running) {
+        stop();
+        start();
+      }
+    });
+
+    return { stop };
+  })();
+
+  /* =====================================================
+     GAME 2: ZEN RIPPLE POND
+     ===================================================== */
+  const zenPond = (() => {
+    const canvas = document.getElementById("zen-pond-canvas");
+    const c = canvas.getContext("2d");
+    const ripplesCountEl = document.getElementById("pond-ripples-count");
+    const petalsBtn = document.getElementById("pond-petals-btn");
+    const clearBtn = document.getElementById("pond-clear-btn");
+
+    const ripples = [];
+    const petals = [];
+    const kois = [
+      { x: 220, y: 150, angle: 0.4, speed: 0.75, color: "#fb923c" },
+      { x: 640, y: 280, angle: 3.1, speed: 0.62, color: "#f472b6" },
+      { x: 420, y: 220, angle: 1.8, speed: 0.54, color: "#38bdf8" }
+    ];
+    let totalRipples = 0;
+    let lastSoundTime = 0;
+    let dragging = false;
+    let rafId = null;
+
+    function seedPetals(count = 10) {
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.01,
+          size: 7 + Math.random() * 6,
+          hue: Math.random() > 0.5 ? "rgba(244, 114, 182, 0.78)" : "rgba(251, 207, 232, 0.75)"
+        });
+      }
+      if (petals.length > 36) petals.splice(0, petals.length - 36);
+    }
+    seedPetals(12);
+
+    function addRipple(x, y, withSound = true) {
+      ripples.push({
+        x,
+        y,
+        r: 4,
+        maxR: 120 + Math.random() * 70,
+        alpha: 0.85,
+        hue: Math.random() > 0.5 ? "56, 189, 248" : "167, 139, 250"
+      });
+      totalRipples += 1;
+      ripplesCountEl.textContent = String(totalRipples);
+
+      // Gently nudge nearby petals outward
+      for (const p of petals) {
+        const dx = p.x - x;
+        const dy = p.y - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < 140) {
+          p.vx += (dx / dist) * 0.35;
+          p.vy += (dy / dist) * 0.35;
+        }
+      }
+
+      if (withSound) {
+        const now = performance.now();
+        if (now - lastSoundTime > 120) {
+          lastSoundTime = now;
+          const note = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
+          playGentleChime(note, 0.85, 0.04);
+        }
+      }
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      const { x, y } = getCanvasCoords(e);
+      addRipple(x, y, true);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const { x, y } = getCanvasCoords(e);
+      if (Math.random() > 0.45) addRipple(x, y, true);
+    });
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    petalsBtn.addEventListener("click", () => {
+      seedPetals(8);
+      playGentleChime(659.25, 0.7, 0.04);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      ripples.length = 0;
+    });
+
+    function drawFrame() {
+      if (activeGame !== "zen-pond") {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(drawFrame);
+
+      // Deep tranquil pond gradient
+      const bg = c.createRadialGradient(
+        canvas.width * 0.5,
+        canvas.height * 0.45,
+        30,
+        canvas.width * 0.5,
+        canvas.height * 0.5,
+        canvas.width * 0.7
+      );
+      bg.addColorStop(0, "#0b1e38");
+      bg.addColorStop(1, "#040a17");
+      c.fillStyle = bg;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw gentle drifting koi
+      for (const koi of kois) {
+        koi.angle += (Math.random() - 0.5) * 0.04;
+        koi.x += Math.cos(koi.angle) * koi.speed;
+        koi.y += Math.sin(koi.angle) * koi.speed;
+        if (koi.x < -30) koi.x = canvas.width + 30;
+        if (koi.x > canvas.width + 30) koi.x = -30;
+        if (koi.y < -30) koi.y = canvas.height + 30;
+        if (koi.y > canvas.height + 30) koi.y = -30;
+
+        c.save();
+        c.translate(koi.x, koi.y);
+        c.rotate(koi.angle);
+        c.fillStyle = koi.color;
+        c.globalAlpha = 0.48;
+        c.beginPath();
+        c.ellipse(0, 0, 18, 7, 0, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(-16, 0);
+        c.lineTo(-27, -7);
+        c.lineTo(-27, 7);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      // Draw ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 1.55;
+        rp.alpha *= 0.978;
+
+        c.strokeStyle = `rgba(${rp.hue}, ${rp.alpha})`;
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        c.stroke();
+
+        if (rp.r > 22) {
+          c.strokeStyle = `rgba(${rp.hue}, ${rp.alpha * 0.45})`;
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.arc(rp.x, rp.y, rp.r * 0.65, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        if (rp.alpha < 0.03 || rp.r > rp.maxR) {
+          ripples.splice(i, 1);
+        }
+      }
+
+      // Draw floating lotus petals
+      for (const p of petals) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+        p.rot += p.vrot;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        c.save();
+        c.translate(p.x, p.y);
+        c.rotate(p.rot);
+        c.fillStyle = p.hue;
+        c.beginPath();
+        c.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+    }
+
+    function startLoop() {
+      if (!rafId) drawFrame();
+    }
+
+    return { startLoop };
+  })();
+
+  /* =====================================================
+     GAME 3: SERENITY POP
+     ===================================================== */
+  const bubblesGame = (() => {
+    const canvas = document.getElementById("bubbles-canvas");
+    const c = canvas.getContext("2d");
+    const scoreEl = document.getElementById("bubbles-score");
+    const burstBtn = document.getElementById("bubbles-burst-btn");
+
+    const bubbles = [];
+    const sparks = [];
+    let score = 0;
+    let rafId = null;
+
+    const COLORS = [
+      ["#38bdf8", "rgba(56, 189, 248, 0.25)"],
+      ["#818cf8", "rgba(129, 140, 248, 0.25)"],
+      ["#f472b6", "rgba(244, 114, 182, 0.25)"],
+      ["#34d399", "rgba(52, 211, 153, 0.25)"]
+    ];
+
+    function spawnBubble(yPos = canvas.height + 35) {
+      const palette = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const radius = 18 + Math.random() * 24;
+      bubbles.push({
+        x: 40 + Math.random() * (canvas.width - 80),
+        y: yPos,
+        r: radius,
+        speed: 0.45 + Math.random() * 0.7,
+        wobblePhase: Math.random() * Math.PI * 2,
+        stroke: palette[0],
+        fill: palette[1]
+      });
+    }
+
+    for (let i = 0; i < 14; i++) {
+      spawnBubble(Math.random() * canvas.height);
+    }
+
+    function popAt(x, y) {
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        if (Math.hypot(x - b.x, y - b.y) <= b.r + 8) {
+          bubbles.splice(i, 1);
+          score += 1;
+          scoreEl.textContent = String(score);
+
+          // Spawn shimmer sparks
+          for (let k = 0; k < 12; k++) {
+            const a = (Math.PI * 2 * k) / 12;
+            sparks.push({
+              x: b.x,
+              y: b.y,
+              vx: Math.cos(a) * (1.2 + Math.random() * 1.8),
+              vy: Math.sin(a) * (1.2 + Math.random() * 1.8),
+              alpha: 1,
+              color: b.stroke
+            });
+          }
+
+          const note = PENTATONIC[score % PENTATONIC.length];
+          playGentleChime(note, 0.45, 0.055);
+          spawnBubble();
+          break;
+        }
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      popAt(x, y);
+    });
+
+    burstBtn.addEventListener("click", () => {
+      for (let i = 0; i < 7; i++) {
+        spawnBubble(canvas.height - 10 + Math.random() * 50);
+      }
+      playGentleChime(587.33, 0.6, 0.04);
+    });
+
+    function drawFrame() {
+      if (activeGame !== "bubbles") {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(drawFrame);
+
+      c.fillStyle = "#060b16";
+      c.fillRect(0, 0, canvas.width, canvas.height);
+
+      while (bubbles.length < 15) spawnBubble();
+
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.y -= b.speed;
+        b.wobblePhase += 0.02;
+        b.x += Math.sin(b.wobblePhase) * 0.35;
+
+        if (b.y < -b.r - 10) {
+          bubbles.splice(i, 1);
+          spawnBubble();
+          continue;
+        }
+
+        c.beginPath();
+        c.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        c.fillStyle = b.fill;
+        c.fill();
+        c.strokeStyle = b.stroke;
+        c.lineWidth = 2;
+        c.stroke();
+
+        // Highlight specular crescent
+        c.beginPath();
+        c.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.22, 0, Math.PI * 2);
+        c.fillStyle = "rgba(255, 255, 255, 0.45)";
+        c.fill();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.alpha -= 0.03;
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        c.globalAlpha = s.alpha;
+        c.fillStyle = s.color;
+        c.beginPath();
+        c.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+        c.fill();
+        c.globalAlpha = 1;
+      }
+    }
+
+    function startLoop() {
+      if (!rafId) drawFrame();
+    }
+
+    return { startLoop };
+  })();
+
+  /* =====================================================
+     GAME 4: MINDFUL MEMORY BLOOM
+     ===================================================== */
+  const memoryGame = (() => {
+    const grid = document.getElementById("memory-grid");
+    const movesEl = document.getElementById("memory-moves");
+    const pairsEl = document.getElementById("memory-pairs");
+    const msgEl = document.getElementById("memory-message");
+    const resetBtn = document.getElementById("memory-reset-btn");
+
+    const SYMBOLS = ["🪷", "🌙", "🌊", "🌸", "🦋", "⭐", "🌿", "🔮"];
+    let cards = [];
+    let flipped = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let locked = false;
+
+    function init() {
+      const deck = [...SYMBOLS, ...SYMBOLS];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      cards = deck.map((symbol, idx) => ({
+        id: idx,
+        symbol,
+        revealed: false,
+        matched: false
+      }));
+      flipped = [];
+      matchedCount = 0;
+      moves = 0;
+      locked = false;
+      msgEl.textContent = "";
+      render();
+    }
+
+    function render() {
+      movesEl.textContent = String(moves);
+      pairsEl.textContent = `${matchedCount} / 8`;
+      grid.innerHTML = "";
+
+      for (const card of cards) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isOpen = card.revealed || card.matched;
+        btn.className = `memory-card${isOpen ? "" : " hidden-face"}${card.matched ? " matched" : ""}`;
+        btn.textContent = isOpen ? card.symbol : "✦";
+        btn.setAttribute("aria-label", isOpen ? card.symbol : "Hidden card");
+
+        btn.addEventListener("click", () => handleFlip(card));
+        grid.appendChild(btn);
+      }
+    }
+
+    function handleFlip(card) {
+      if (locked || card.revealed || card.matched) return;
+      card.revealed = true;
+      flipped.push(card);
+      playGentleChime(523.25, 0.3, 0.035);
+      render();
+
+      if (flipped.length === 2) {
+        moves += 1;
+        const [a, b] = flipped;
+        if (a.symbol === b.symbol) {
+          a.matched = true;
+          b.matched = true;
+          matchedCount += 1;
+          flipped = [];
+          playGentleChime(783.99, 0.6, 0.05);
+          render();
+
+          if (matchedCount === SYMBOLS.length) {
+            msgEl.textContent = `Peaceful garden completed in ${moves} mindful moves ✨`;
+          }
+        } else {
+          locked = true;
+          setTimeout(() => {
+            a.revealed = false;
+            b.revealed = false;
+            flipped = [];
+            locked = false;
+            render();
+          }, 720);
+        }
+      }
+    }
+
+    resetBtn.addEventListener("click", init);
+    init();
+    return { init };
+  })();
+
+  /* =====================================================
+     TAB SWITCHING
+     ===================================================== */
+  function selectGame(gameId) {
+    activeGame = gameId;
+    tabs.forEach((t) => t.classList.toggle("active", t.dataset.game === gameId));
+    panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${gameId}`));
+
+    if (gameId !== "breathing") breath.stop();
+    if (gameId === "zen-pond") zenPond.startLoop();
+    if (gameId === "bubbles") bubblesGame.startLoop();
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => selectGame(tab.dataset.game));
+  });
+
+  return { selectGame };
+}
+
+
+  window.__LUMINA_STANDALONE_API__ = (() => {
+    const KEY = "lumina_standalone_store_v1";
+    const DEFAULTS = {
+      profile: { username: "Friend", hasCustomizedName: false, theme: "dark", persona: "companion", provider: "lumina-builtin" },
+      checkIns: [],
+      savedQuotes: [],
+      conversations: []
+    };
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            profile: { ...DEFAULTS.profile, ...(parsed.profile || {}) },
+            checkIns: Array.isArray(parsed.checkIns) ? parsed.checkIns : [],
+            savedQuotes: Array.isArray(parsed.savedQuotes) ? parsed.savedQuotes : [],
+            conversations: Array.isArray(parsed.conversations) ? parsed.conversations : []
+          };
+        }
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULTS));
+    }
+    function save(data) {
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    }
+    function streakCount(checkIns, now = new Date()) {
+      if (!checkIns.length) return 0;
+      const dates = new Set(checkIns.map(c => c.dateKey));
+      let streak = 0;
+      const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!dates.has(formatDateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+      while (dates.has(formatDateKey(cursor))) { streak++; cursor.setDate(cursor.getDate() - 1); }
+      return streak;
+    }
+    function uid() {
+      return (typeof crypto !== "undefined" && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : ("id-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+    }
+    return {
+      async bootstrap(offset = 0) {
+        const s = load();
+        const now = new Date();
+        const todayKey = formatDateKey(now);
+        return {
+          profile: s.profile,
+          greeting: getGreetingForDate(now, s.profile.username),
+          daily: getDailyContent(now, offset),
+          todayCheckIn: s.checkIns.find(c => c.dateKey === todayKey) || null,
+          streak: streakCount(s.checkIns, now),
+          recentCheckIns: s.checkIns.slice(0, 14),
+          savedQuotes: s.savedQuotes,
+          conversations: s.conversations,
+          allQuotes: POSITIVE_QUOTES,
+          allSlogans: SLOGANS
+        };
+      },
+      async updateProfile(patch) {
+        const s = load();
+        if (typeof patch.username === "string" && patch.username.trim()) {
+          s.profile.username = patch.username.trim().slice(0, 40);
+          s.profile.hasCustomizedName = true;
+        }
+        if (patch.theme === "dark" || patch.theme === "light") s.profile.theme = patch.theme;
+        if (typeof patch.persona === "string") s.profile.persona = patch.persona;
+        if (typeof patch.provider === "string") s.profile.provider = patch.provider;
+        save(s);
+        return { profile: s.profile, greeting: getGreetingForDate(new Date(), s.profile.username) };
+      },
+      async submitCheckIn(payload) {
+        const s = load();
+        const now = new Date();
+        const dateKey = formatDateKey(now);
+        const entry = { id: uid(), dateKey, mood: String(payload.mood || "okay"), note: String(payload.note || ""), createdAt: now.toISOString() };
+        const idx = s.checkIns.findIndex(c => c.dateKey === dateKey);
+        if (idx >= 0) s.checkIns[idx] = entry; else s.checkIns.unshift(entry);
+        save(s);
+        return { entry, streak: streakCount(s.checkIns, now) };
+      },
+      async toggleQuote(quote) {
+        const s = load();
+        const idx = s.savedQuotes.findIndex(q => q.text === quote.text);
+        if (idx >= 0) s.savedQuotes.splice(idx, 1);
+        else s.savedQuotes.unshift({ id: uid(), text: quote.text, author: quote.author || "Unknown", tag: quote.tag || "Inspiration" });
+        save(s);
+        return { savedQuotes: s.savedQuotes };
+      },
+      async testGemini({ apiKey, model } = {}) {
+        const key = String(apiKey || "").trim();
+        if (!key) throw new Error("Please enter a Gemini API key first.");
+        const targetModel = String(model || "gemini-2.5-flash").trim();
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(targetModel) + ":generateContent?key=" + encodeURIComponent(key);
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply briefly with: Lumina Gemini connected." }] }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || ("Gemini API error (" + res.status + ")"));
+        return { ok: true, model: targetModel };
+      },
+      async sendChat(payload) {
+        const s = load();
+        const now = new Date();
+        let conv = payload.conversationId ? s.conversations.find(c => c.id === payload.conversationId) : null;
+        if (!conv) {
+          conv = { id: uid(), title: String(payload.message).slice(0, 46), persona: payload.persona || "companion", createdAt: now.toISOString(), updatedAt: now.toISOString(), messages: [] };
+          s.conversations.unshift(conv);
+        }
+        const provider = payload.provider || s.profile.provider || "lumina-builtin";
+        const apiKey = String(payload.apiKey || "").trim();
+        const model = String(payload.model || "").trim();
+        let reply = null;
+        let usedProvider = "lumina-builtin";
+        let warning = null;
+
+        if (provider === "gemini" && apiKey) {
+          try {
+            const targetModel = model || "gemini-2.5-flash";
+            const systemPrompt = "You are Lumina, a warm, insightful, and mindful AI companion. Address the user as \"" + s.profile.username + "\" naturally when appropriate. Mode: " + (payload.persona || s.profile.persona) + ". Respond cleanly in Markdown.";
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(targetModel) + ":generateContent?key=" + encodeURIComponent(apiKey);
+            const contents = [
+              ...conv.messages.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+              { role: "user", parts: [{ text: payload.message }] }
+            ];
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data?.error?.message || ("Gemini API error (" + res.status + ")"));
+            const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "I received an empty response from Gemini.";
+            reply = { text };
+            usedProvider = "gemini";
+          } catch (err) {
+            warning = "GEMINI fallback: " + err.message;
+          }
+        } else if (provider === "openai" && apiKey) {
+          try {
+            const targetModel = model || "gpt-4o-mini";
+            const systemPrompt = "You are Lumina, a warm, insightful, and mindful AI companion. Address the user as \"" + s.profile.username + "\". Mode: " + (payload.persona || s.profile.persona) + ".";
+            const res = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
+              body: JSON.stringify({
+                model: targetModel,
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  ...conv.messages.slice(-12).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content })),
+                  { role: "user", content: payload.message }
+                ]
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data?.error?.message || ("OpenAI API error (" + res.status + ")"));
+            const text = data?.choices?.[0]?.message?.content || "I received an empty response from OpenAI.";
+            reply = { text };
+            usedProvider = "openai";
+          } catch (err) {
+            warning = "OPENAI fallback: " + err.message;
+          }
+        }
+
+        if (!reply) {
+          reply = generateBuiltinReply({
+            message: payload.message,
+            history: conv.messages,
+            username: s.profile.username,
+            persona: payload.persona || s.profile.persona,
+            now
+          });
+        }
+        conv.messages.push({ id: uid(), role: "user", content: payload.message, createdAt: now.toISOString() });
+        const assistantMessage = { id: uid(), role: "assistant", content: reply.text, actions: reply.actions, createdAt: now.toISOString() };
+        conv.messages.push(assistantMessage);
+        conv.updatedAt = now.toISOString();
+        s.conversations = [conv, ...s.conversations.filter(c => c.id !== conv.id)];
+        save(s);
+        return { conversation: conv, assistantMessage, usedProvider, warning };
+      },
+      async deleteConversation(id) {
+        const s = load();
+        s.conversations = s.conversations.filter(c => c.id !== id);
+        save(s);
+        return { ok: true };
+      }
+    };
+  })();
+  
+
+const api = window.__LUMINA_STANDALONE_API__ || {
+  async request(url, options = {}) {
+    const res = await fetch(url, {
+      headers: { "Content-Type": "application/json" },
+      ...options
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data;
+  },
+  bootstrap(offset = 0) {
+    return this.request(`/api/bootstrap?offset=${offset}`);
+  },
+  updateProfile(patch) {
+    return this.request("/api/profile", {
+      method: "POST",
+      body: JSON.stringify(patch)
+    });
+  },
+  submitCheckIn(payload) {
+    return this.request("/api/checkin", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+  },
+  toggleQuote(quote) {
+    return this.request("/api/quotes/toggle", {
+      method: "POST",
+      body: JSON.stringify(quote)
+    });
+  },
+  sendChat(payload) {
+    return this.request("/api/chat", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+  },
+  deleteConversation(id) {
+    return this.request(`/api/conversations/${encodeURIComponent(id)}`, {
+      method: "DELETE"
+    });
+  },
+  testGemini(payload) {
+    return this.request("/api/test-gemini", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+  }
+};
+
+const state = {
+  profile: {
+    username: "Friend",
+    hasCustomizedName: false,
+    theme: "dark",
+    persona: "companion",
+    provider: "lumina-builtin"
+  },
+  serverHasGemini: false,
+  hasLocalApk: false,
+  githubReleasesUrl: "https://github.com/Monish0502/CHAT-AI/releases/latest",
+  daily: null,
+  todayCheckIn: null,
+  streak: 0,
+  recentCheckIns: [],
+  savedQuotes: [],
+  allQuotes: [],
+  conversations: [],
+  activeConversationId: null,
+  inspirationOffset: 0,
+  quoteFilter: "saved"
+};
+
+const els = {
+  sidebar: document.getElementById("sidebar"),
+  sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+  mobileMenuBtn: document.getElementById("mobile-menu-btn"),
+  sidebarCloseBtn: document.getElementById("sidebar-close-btn"),
+  navItems: document.querySelectorAll(".nav-item[data-view]"),
+  views: document.querySelectorAll(".view"),
+  topbarGamesBtn: document.getElementById("topbar-games-btn"),
+  topbarGreetingBtn: document.getElementById("topbar-greeting-btn"),
+  topbarGreetingText: document.getElementById("topbar-greeting-text"),
+  enginePill: document.getElementById("engine-pill"),
+  personaSelect: document.getElementById("persona-select"),
+  sidebarUsername: document.getElementById("sidebar-username"),
+  sidebarAvatar: document.getElementById("sidebar-avatar"),
+  sidebarStreak: document.getElementById("sidebar-streak"),
+  heroStreakCount: document.getElementById("hero-streak-count"),
+  greetingIcon: document.getElementById("greeting-icon"),
+  greetingPeriodLabel: document.getElementById("greeting-period-label"),
+  greetingHeadline: document.getElementById("greeting-headline"),
+  greetingSubnote: document.getElementById("greeting-subnote"),
+  inlineEditNameBtn: document.getElementById("inline-edit-name-btn"),
+  inlineEditNameLabel: document.getElementById("inline-edit-name-label"),
+  quickNameBar: document.getElementById("quick-name-bar"),
+  quickNameInput: document.getElementById("quick-name-input"),
+  quickNameDismiss: document.getElementById("quick-name-dismiss"),
+  dailySloganText: document.getElementById("daily-slogan-text"),
+  dailyQuoteTag: document.getElementById("daily-quote-tag"),
+  dailyQuoteText: document.getElementById("daily-quote-text"),
+  dailyQuoteAuthor: document.getElementById("daily-quote-author"),
+  dailyBuddyPrompt: document.getElementById("daily-buddy-prompt"),
+  refreshInspirationBtn: document.getElementById("refresh-inspiration-btn"),
+  saveQuoteBtn: document.getElementById("save-quote-btn"),
+  themeToggleBtn: document.getElementById("theme-toggle-btn"),
+  themeIconSun: document.getElementById("theme-icon-sun"),
+  themeIconMoon: document.getElementById("theme-icon-moon"),
+  openProfileBtn: document.getElementById("open-profile-btn"),
+  settingsModal: document.getElementById("settings-modal"),
+  closeSettingsBtn: document.getElementById("close-settings-btn"),
+  cancelSettingsBtn: document.getElementById("cancel-settings-btn"),
+  settingsForm: document.getElementById("settings-form"),
+  settingsUsername: document.getElementById("settings-username"),
+  settingsTheme: document.getElementById("settings-theme"),
+  settingsProvider: document.getElementById("settings-provider"),
+  serverGeminiNote: document.getElementById("server-gemini-note"),
+  externalKeyFields: document.getElementById("external-key-fields"),
+  settingsApikey: document.getElementById("settings-apikey"),
+  settingsModelPreset: document.getElementById("settings-model-preset"),
+  settingsModel: document.getElementById("settings-model"),
+  testGeminiBtn: document.getElementById("test-gemini-btn"),
+  geminiTestStatus: document.getElementById("gemini-test-status"),
+  toast: document.getElementById("toast"),
+  wellnessStreakVal: document.getElementById("wellness-streak-val"),
+  wellnessTodayMood: document.getElementById("wellness-today-mood"),
+  wellnessTodayNote: document.getElementById("wellness-today-note"),
+  wellnessSavedCount: document.getElementById("wellness-saved-count"),
+  checkinHistoryList: document.getElementById("checkin-history-list"),
+  quotesGallery: document.getElementById("quotes-gallery"),
+  quoteFilterTabs: document.querySelectorAll(".filter-chip[data-quote-filter]"),
+  wellnessNewQuoteBtn: document.getElementById("wellness-new-quote-btn"),
+  openDownloadBtn: document.getElementById("open-download-btn"),
+  downloadModal: document.getElementById("download-modal"),
+  closeDownloadBtn: document.getElementById("close-download-btn"),
+  downloadApkLink: document.getElementById("download-apk-link"),
+  downloadApkDesc: document.getElementById("download-apk-desc"),
+  pwaInstallBtn: document.getElementById("pwa-install-btn"),
+  pwaInstallHint: document.getElementById("pwa-install-hint")
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  els.toast.textContent = msg;
+  els.toast.classList.remove("hidden");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.classList.add("hidden");
+  }, 2600);
+}
+
+function switchView(viewName) {
+  els.navItems.forEach((btn) => btn.classList.toggle("active", btn.dataset.view === viewName));
+  els.views.forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
+  closeMobileSidebar();
+}
+
+function openMobileSidebar() {
+  els.sidebar.classList.add("open");
+  els.sidebarBackdrop.classList.add("visible");
+}
+
+function closeMobileSidebar() {
+  els.sidebar.classList.remove("open");
+  els.sidebarBackdrop.classList.remove("visible");
+}
+
+function applyTheme(theme) {
+  const clean = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", clean);
+  els.themeIconSun.classList.toggle("hidden", clean === "dark");
+  els.themeIconMoon.classList.toggle("hidden", clean === "light");
+}
+
+function renderGreetingAndProfile() {
+  const greeting = getLocalGreeting(state.profile.username, new Date());
+  els.greetingIcon.textContent = greeting.icon;
+  els.greetingPeriodLabel.textContent = greeting.badge;
+  els.greetingHeadline.textContent = greeting.headline;
+  els.greetingSubnote.textContent = greeting.subNote;
+  els.topbarGreetingText.textContent = greeting.headline;
+
+  const displayName = state.profile.username || "Friend";
+  els.sidebarUsername.textContent = displayName;
+  els.sidebarAvatar.textContent = displayName.charAt(0).toUpperCase();
+
+  const streakLabel = `${state.streak} day streak`;
+  els.sidebarStreak.textContent = streakLabel;
+  els.heroStreakCount.textContent = String(state.streak);
+
+  els.personaSelect.value = state.profile.persona || "companion";
+  const hasUserGemini =
+    state.profile.provider === "gemini" && Boolean(localStorage.getItem("lumina_api_key"));
+  const geminiLive = state.serverHasGemini || hasUserGemini;
+  const providerNames = {
+    "lumina-builtin": state.serverHasGemini ? "✨ Gemini AI" : "Smart Engine",
+    gemini: "✨ Gemini AI",
+    openai: "OpenAI API"
+  };
+  els.enginePill.textContent = providerNames[state.profile.provider] || "Smart Engine";
+  els.enginePill.classList.toggle("gemini-active", geminiLive);
+
+  els.inlineEditNameLabel.textContent = state.profile.hasCustomizedName
+    ? "Edit Name"
+    : "Personalize Name";
+
+  const dismissed = sessionStorage.getItem("lumina_name_prompt_dismissed") === "1";
+  els.quickNameBar.classList.toggle("hidden", state.profile.hasCustomizedName || dismissed);
+}
+
+function renderDailyInspiration() {
+  if (!state.daily) return;
+  els.dailySloganText.textContent = state.daily.slogan;
+  els.dailyQuoteTag.textContent = state.daily.quote.tag || "Inspiration";
+  els.dailyQuoteText.textContent = `“${state.daily.quote.text}”`;
+  els.dailyQuoteAuthor.textContent = `— ${state.daily.quote.author}`;
+  els.dailyBuddyPrompt.textContent = state.daily.buddyQuestion;
+
+  const isSaved = state.savedQuotes.some((q) => q.text === state.daily.quote.text);
+  els.saveQuoteBtn.classList.toggle("saved", isSaved);
+  els.saveQuoteBtn.textContent = isSaved ? "♥ Saved" : "♡ Save";
+}
+
+function renderWellnessView(chatController) {
+  els.wellnessStreakVal.textContent = `${state.streak} ${state.streak === 1 ? "Day" : "Days"}`;
+  els.wellnessTodayMood.textContent = state.todayCheckIn?.mood || "Not logged yet";
+  els.wellnessTodayNote.textContent = state.todayCheckIn
+    ? `Checked in on ${state.todayCheckIn.dateKey}`
+    : "Reply to today's check-in in AI Chat";
+  els.wellnessSavedCount.textContent = String(state.savedQuotes.length);
+
+  // Recent Check-Ins
+  els.checkinHistoryList.innerHTML = "";
+  if (!state.recentCheckIns.length) {
+    els.checkinHistoryList.innerHTML =
+      '<div class="history-item">No daily check-ins yet. Answer Lumina\'s daily buddy question in AI Chat!</div>';
+  } else {
+    for (const item of state.recentCheckIns) {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.innerHTML = `<strong>${item.mood}</strong> <span style="float:right;opacity:0.65;font-size:0.78rem;">${item.dateKey}</span>`;
+      els.checkinHistoryList.appendChild(div);
+    }
+  }
+
+  // Quotes Gallery
+  const list = state.quoteFilter === "saved" ? state.savedQuotes : state.allQuotes;
+  els.quotesGallery.innerHTML = "";
+  if (!list.length) {
+    els.quotesGallery.innerHTML =
+      '<div class="quote-gallery-item">No saved quotes yet — click "♡ Save" on any quote or browse "All Curated Quotes"!</div>';
+    return;
+  }
+
+  for (const q of list) {
+    const isSaved = state.savedQuotes.some((sq) => sq.text === q.text);
+    const card = document.createElement("div");
+    card.className = "quote-gallery-item";
+    card.innerHTML = `
+      <p style="margin:0 0 6px;font-style:italic;">“${q.text}”</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <small style="opacity:0.75;">— ${q.author}</small>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-action-btn ${isSaved ? "saved" : ""}" data-toggle-q>${isSaved ? "♥ Saved" : "♡ Save"}</button>
+          <button type="button" class="mini-action-btn" data-ask-q>Reflect in Chat</button>
+        </div>
+      </div>
+    `;
+    card.querySelector("[data-toggle-q]").addEventListener("click", async () => {
+      const res = await api.toggleQuote(q);
+      state.savedQuotes = res.savedQuotes;
+      renderDailyInspiration();
+      renderWellnessView(chatController);
+    });
+    card.querySelector("[data-ask-q]").addEventListener("click", () => {
+      switchView("chat");
+      chatController.sendMessage(`Let's reflect on this quote: "${q.text}" — ${q.author}`);
+    });
+    els.quotesGallery.appendChild(card);
+  }
+}
+
+function openSettingsModal() {
+  els.settingsUsername.value = state.profile.username || "Friend";
+  els.settingsTheme.value = state.profile.theme || "dark";
+  els.settingsProvider.value = state.profile.provider || "lumina-builtin";
+  els.settingsApikey.value = localStorage.getItem("lumina_api_key") || "";
+  const savedModel = localStorage.getItem("lumina_model") || "gemini-2.5-flash";
+  const presetOptions = [...els.settingsModelPreset.options].map((o) => o.value);
+  if (presetOptions.includes(savedModel) && savedModel !== "custom") {
+    els.settingsModelPreset.value = savedModel;
+    els.settingsModel.classList.add("hidden");
+  } else {
+    els.settingsModelPreset.value = "custom";
+    els.settingsModel.classList.remove("hidden");
+  }
+  els.settingsModel.value = savedModel;
+  els.geminiTestStatus.textContent = "";
+  els.geminiTestStatus.className = "gemini-test-status";
+  els.serverGeminiNote.classList.toggle("hidden", !state.serverHasGemini);
+  els.externalKeyFields.classList.toggle("hidden", els.settingsProvider.value === "lumina-builtin");
+  els.settingsModal.classList.remove("hidden");
+}
+
+function closeSettingsModal() {
+  els.settingsModal.classList.add("hidden");
+}
+
+async function init() {
+  const musicStudio = createMusicStudio({
+    onNavigateToMusic: () => switchView("music"),
+    onToast: showToast
+  });
+
+  const gamesStudio = createGamesStudio();
+
+  let chatController = null;
+
+  async function refreshInspiration() {
+    state.inspirationOffset += 1;
+    const data = await api.bootstrap(state.inspirationOffset);
+    state.daily = data.daily;
+    renderDailyInspiration();
+  }
+
+  chatController = createChatController({
+    state,
+    api,
+    onToast: showToast,
+    onConversationUpdated: () => {
+      renderGreetingAndProfile();
+      renderWellnessView(chatController);
+    },
+    onAction: (action) => {
+      if (action.type === "open_music") {
+        if (action.trackId) musicStudio.playTrackById(action.trackId);
+        switchView("music");
+      } else if (action.type === "open_game") {
+        switchView("games");
+        if (action.gameId) gamesStudio.selectGame(action.gameId);
+      } else if (action.type === "refresh_inspiration") {
+        refreshInspiration();
+      } else if (action.type === "switch_view") {
+        switchView(action.view);
+      }
+    }
+  });
+
+  renderGreetingAndProfile();
+
+  // Fetch initial state from backend
+  const data = await api.bootstrap(0);
+  state.profile = data.profile;
+  state.serverHasGemini = Boolean(data.serverHasGemini);
+  state.hasLocalApk = Boolean(data.hasLocalApk);
+  if (data.githubReleasesUrl) state.githubReleasesUrl = data.githubReleasesUrl;
+  state.daily = data.daily;
+  state.todayCheckIn = data.todayCheckIn;
+  state.streak = data.streak;
+  state.recentCheckIns = data.recentCheckIns || [];
+  state.savedQuotes = data.savedQuotes || [];
+  state.allQuotes = data.allQuotes || [];
+  state.conversations = data.conversations || [];
+
+  if (els.downloadApkLink) {
+    if (state.hasLocalApk) {
+      els.downloadApkLink.href = "/api/download/apk";
+      els.downloadApkLink.setAttribute("download", "Lumina-AI.apk");
+      els.downloadApkLink.removeAttribute("target");
+      els.downloadApkLink.textContent = "Download APK";
+      els.downloadApkDesc.textContent =
+        "Ready to install! Native Android APK with Gemini API, 4 Games & 6 Music Tracks.";
+    } else {
+      els.downloadApkLink.href = state.githubReleasesUrl;
+      els.downloadApkLink.textContent = "Get APK (GitHub)";
+    }
+  }
+
+  applyTheme(state.profile.theme);
+  renderGreetingAndProfile();
+  renderDailyInspiration();
+  chatController.renderConversationsSidebar();
+  chatController.renderActiveConversation();
+  chatController.syncMoodUI();
+  renderWellnessView(chatController);
+
+  // Periodically refresh local time greeting in case clock crosses morning/afternoon/evening
+  setInterval(renderGreetingAndProfile, 60 * 1000);
+
+  // Navigation Events
+  els.navItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      switchView(item.dataset.view);
+      if (item.dataset.view === "wellness") {
+        renderWellnessView(chatController);
+      }
+    });
+  });
+
+  els.topbarGamesBtn.addEventListener("click", () => switchView("games"));
+  els.topbarGreetingBtn.addEventListener("click", openSettingsModal);
+  els.openProfileBtn.addEventListener("click", openSettingsModal);
+  els.enginePill.addEventListener("click", openSettingsModal);
+
+  els.mobileMenuBtn.addEventListener("click", openMobileSidebar);
+  els.sidebarCloseBtn.addEventListener("click", closeMobileSidebar);
+  els.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+  // Quick Inline Name Form
+  els.inlineEditNameBtn.addEventListener("click", () => {
+    if (els.quickNameBar.classList.contains("hidden")) {
+      els.quickNameBar.classList.remove("hidden");
+      els.quickNameInput.value = state.profile.hasCustomizedName ? state.profile.username : "";
+      els.quickNameInput.focus();
+    } else {
+      openSettingsModal();
+    }
+  });
+
+  els.quickNameDismiss.addEventListener("click", () => {
+    sessionStorage.setItem("lumina_name_prompt_dismissed", "1");
+    els.quickNameBar.classList.add("hidden");
+  });
+
+  els.quickNameBar.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = els.quickNameInput.value.trim();
+    if (!name) return;
+    const res = await api.updateProfile({ username: name });
+    state.profile = res.profile;
+    els.quickNameBar.classList.add("hidden");
+    renderGreetingAndProfile();
+    showToast(`Nice to meet you, ${state.profile.username}! ✨`);
+  });
+
+  // Motivation & Quotes actions
+  els.refreshInspirationBtn.addEventListener("click", async () => {
+    await refreshInspiration();
+    showToast("Fresh slogan & positive quote loaded ✨");
+  });
+
+  els.wellnessNewQuoteBtn.addEventListener("click", async () => {
+    await refreshInspiration();
+    showToast("Updated daily inspiration ✨");
+  });
+
+  els.saveQuoteBtn.addEventListener("click", async () => {
+    if (!state.daily?.quote) return;
+    const res = await api.toggleQuote(state.daily.quote);
+    state.savedQuotes = res.savedQuotes;
+    renderDailyInspiration();
+    renderWellnessView(chatController);
+    const isNowSaved = state.savedQuotes.some((q) => q.text === state.daily.quote.text);
+    showToast(isNowSaved ? "Quote saved to your favorites ♥" : "Quote removed from favorites");
+  });
+
+  els.quoteFilterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.quoteFilter = tab.dataset.quoteFilter;
+      els.quoteFilterTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      renderWellnessView(chatController);
+    });
+  });
+
+  // Theme Toggle
+  els.themeToggleBtn.addEventListener("click", async () => {
+    const next = state.profile.theme === "dark" ? "light" : "dark";
+    state.profile.theme = next;
+    applyTheme(next);
+    await api.updateProfile({ theme: next });
+  });
+
+  // Settings Modal
+  els.closeSettingsBtn.addEventListener("click", closeSettingsModal);
+  els.cancelSettingsBtn.addEventListener("click", closeSettingsModal);
+  els.settingsProvider.addEventListener("change", () => {
+    els.externalKeyFields.classList.toggle("hidden", els.settingsProvider.value === "lumina-builtin");
+    if (els.settingsProvider.value === "openai" && els.settingsModelPreset.value.startsWith("gemini")) {
+      els.settingsModelPreset.value = "gpt-4o-mini";
+      els.settingsModel.value = "gpt-4o-mini";
+    } else if (els.settingsProvider.value === "gemini" && els.settingsModelPreset.value.startsWith("gpt")) {
+      els.settingsModelPreset.value = "gemini-2.5-flash";
+      els.settingsModel.value = "gemini-2.5-flash";
+    }
+  });
+
+  els.settingsModelPreset.addEventListener("change", () => {
+    const val = els.settingsModelPreset.value;
+    if (val === "custom") {
+      els.settingsModel.classList.remove("hidden");
+      els.settingsModel.focus();
+    } else {
+      els.settingsModel.classList.add("hidden");
+      els.settingsModel.value = val;
+    }
+  });
+
+  els.testGeminiBtn.addEventListener("click", async () => {
+    const apiKey = els.settingsApikey.value.trim();
+    const model =
+      els.settingsModelPreset.value === "custom"
+        ? els.settingsModel.value.trim()
+        : els.settingsModelPreset.value;
+    els.geminiTestStatus.textContent = "Testing...";
+    els.geminiTestStatus.className = "gemini-test-status";
+    try {
+      const res = await api.testGemini({ apiKey, model });
+      els.geminiTestStatus.textContent = `✓ Connected (${res.model})`;
+      els.geminiTestStatus.className = "gemini-test-status ok";
+    } catch (err) {
+      els.geminiTestStatus.textContent = `✕ ${err.message}`;
+      els.geminiTestStatus.className = "gemini-test-status err";
+    }
+  });
+
+  els.settingsForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = els.settingsUsername.value.trim() || "Friend";
+    const theme = els.settingsTheme.value;
+    const provider = els.settingsProvider.value;
+    const chosenModel =
+      els.settingsModelPreset.value === "custom"
+        ? els.settingsModel.value.trim()
+        : els.settingsModelPreset.value;
+
+    localStorage.setItem("lumina_api_key", els.settingsApikey.value.trim());
+    localStorage.setItem("lumina_model", chosenModel);
+
+    const res = await api.updateProfile({ username, theme, provider });
+    state.profile = res.profile;
+    applyTheme(state.profile.theme);
+    renderGreetingAndProfile();
+    closeSettingsModal();
+    showToast("Preferences saved!");
+  });
+
+  // Download & PWA Install Modal
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    els.pwaInstallBtn.textContent = "Install Now";
+  });
+
+  if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+
+  if (window.__LUMINA_STANDALONE_API__ && els.openDownloadBtn) {
+    els.openDownloadBtn.classList.add("hidden");
+  }
+
+  els.openDownloadBtn?.addEventListener("click", () => {
+    closeMobileSidebar();
+    els.downloadModal.classList.remove("hidden");
+  });
+
+  els.closeDownloadBtn?.addEventListener("click", () => {
+    els.downloadModal.classList.add("hidden");
+  });
+
+  els.downloadModal?.addEventListener("click", (e) => {
+    if (e.target === els.downloadModal) {
+      els.downloadModal.classList.add("hidden");
+    }
+  });
+
+  els.pwaInstallBtn?.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice.outcome === "accepted") {
+        showToast("Installing Lumina AI to your device! ✨");
+        els.downloadModal.classList.add("hidden");
+      }
+      return;
+    }
+    els.pwaInstallHint.textContent =
+      "In Chrome or Edge, click the Install App icon in the address bar (or Menu → Cast, save, and share → Install Lumina AI).";
+    showToast("Use your browser's Install icon in the address bar");
+  });
+}
+
+init().catch((err) => {
+  console.error("Failed to initialize Lumina AI:", err);
+});
+
+})();
+</script>
 </body>
 </html>
