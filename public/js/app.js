@@ -45,6 +45,12 @@ const api = window.__LUMINA_STANDALONE_API__ || {
     return this.request(`/api/conversations/${encodeURIComponent(id)}`, {
       method: "DELETE"
     });
+  },
+  testGemini(payload) {
+    return this.request("/api/test-gemini", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
   }
 };
 
@@ -56,6 +62,9 @@ const state = {
     persona: "companion",
     provider: "lumina-builtin"
   },
+  serverHasGemini: false,
+  hasLocalApk: false,
+  githubReleasesUrl: "https://github.com/Monish0502/CHAT-AI/releases/latest",
   daily: null,
   todayCheckIn: null,
   streak: 0,
@@ -111,9 +120,13 @@ const els = {
   settingsUsername: document.getElementById("settings-username"),
   settingsTheme: document.getElementById("settings-theme"),
   settingsProvider: document.getElementById("settings-provider"),
+  serverGeminiNote: document.getElementById("server-gemini-note"),
   externalKeyFields: document.getElementById("external-key-fields"),
   settingsApikey: document.getElementById("settings-apikey"),
+  settingsModelPreset: document.getElementById("settings-model-preset"),
   settingsModel: document.getElementById("settings-model"),
+  testGeminiBtn: document.getElementById("test-gemini-btn"),
+  geminiTestStatus: document.getElementById("gemini-test-status"),
   toast: document.getElementById("toast"),
   wellnessStreakVal: document.getElementById("wellness-streak-val"),
   wellnessTodayMood: document.getElementById("wellness-today-mood"),
@@ -126,6 +139,8 @@ const els = {
   openDownloadBtn: document.getElementById("open-download-btn"),
   downloadModal: document.getElementById("download-modal"),
   closeDownloadBtn: document.getElementById("close-download-btn"),
+  downloadApkLink: document.getElementById("download-apk-link"),
+  downloadApkDesc: document.getElementById("download-apk-desc"),
   pwaInstallBtn: document.getElementById("pwa-install-btn"),
   pwaInstallHint: document.getElementById("pwa-install-hint")
 };
@@ -180,12 +195,16 @@ function renderGreetingAndProfile() {
   els.heroStreakCount.textContent = String(state.streak);
 
   els.personaSelect.value = state.profile.persona || "companion";
+  const hasUserGemini =
+    state.profile.provider === "gemini" && Boolean(localStorage.getItem("lumina_api_key"));
+  const geminiLive = state.serverHasGemini || hasUserGemini;
   const providerNames = {
-    "lumina-builtin": "Smart Engine",
-    gemini: "Gemini API",
+    "lumina-builtin": state.serverHasGemini ? "✨ Gemini AI" : "Smart Engine",
+    gemini: "✨ Gemini AI",
     openai: "OpenAI API"
   };
   els.enginePill.textContent = providerNames[state.profile.provider] || "Smart Engine";
+  els.enginePill.classList.toggle("gemini-active", geminiLive);
 
   els.inlineEditNameLabel.textContent = state.profile.hasCustomizedName
     ? "Edit Name"
@@ -272,7 +291,19 @@ function openSettingsModal() {
   els.settingsTheme.value = state.profile.theme || "dark";
   els.settingsProvider.value = state.profile.provider || "lumina-builtin";
   els.settingsApikey.value = localStorage.getItem("lumina_api_key") || "";
-  els.settingsModel.value = localStorage.getItem("lumina_model") || "";
+  const savedModel = localStorage.getItem("lumina_model") || "gemini-2.5-flash";
+  const presetOptions = [...els.settingsModelPreset.options].map((o) => o.value);
+  if (presetOptions.includes(savedModel) && savedModel !== "custom") {
+    els.settingsModelPreset.value = savedModel;
+    els.settingsModel.classList.add("hidden");
+  } else {
+    els.settingsModelPreset.value = "custom";
+    els.settingsModel.classList.remove("hidden");
+  }
+  els.settingsModel.value = savedModel;
+  els.geminiTestStatus.textContent = "";
+  els.geminiTestStatus.className = "gemini-test-status";
+  els.serverGeminiNote.classList.toggle("hidden", !state.serverHasGemini);
   els.externalKeyFields.classList.toggle("hidden", els.settingsProvider.value === "lumina-builtin");
   els.settingsModal.classList.remove("hidden");
 }
@@ -321,9 +352,14 @@ async function init() {
     }
   });
 
+  renderGreetingAndProfile();
+
   // Fetch initial state from backend
   const data = await api.bootstrap(0);
   state.profile = data.profile;
+  state.serverHasGemini = Boolean(data.serverHasGemini);
+  state.hasLocalApk = Boolean(data.hasLocalApk);
+  if (data.githubReleasesUrl) state.githubReleasesUrl = data.githubReleasesUrl;
   state.daily = data.daily;
   state.todayCheckIn = data.todayCheckIn;
   state.streak = data.streak;
@@ -331,6 +367,20 @@ async function init() {
   state.savedQuotes = data.savedQuotes || [];
   state.allQuotes = data.allQuotes || [];
   state.conversations = data.conversations || [];
+
+  if (els.downloadApkLink) {
+    if (state.hasLocalApk) {
+      els.downloadApkLink.href = "/api/download/apk";
+      els.downloadApkLink.setAttribute("download", "Lumina-AI.apk");
+      els.downloadApkLink.removeAttribute("target");
+      els.downloadApkLink.textContent = "Download APK";
+      els.downloadApkDesc.textContent =
+        "Ready to install! Native Android APK with Gemini API, 4 Games & 6 Music Tracks.";
+    } else {
+      els.downloadApkLink.href = state.githubReleasesUrl;
+      els.downloadApkLink.textContent = "Get APK (GitHub)";
+    }
+  }
 
   applyTheme(state.profile.theme);
   renderGreetingAndProfile();
@@ -356,6 +406,7 @@ async function init() {
   els.topbarGamesBtn.addEventListener("click", () => switchView("games"));
   els.topbarGreetingBtn.addEventListener("click", openSettingsModal);
   els.openProfileBtn.addEventListener("click", openSettingsModal);
+  els.enginePill.addEventListener("click", openSettingsModal);
 
   els.mobileMenuBtn.addEventListener("click", openMobileSidebar);
   els.sidebarCloseBtn.addEventListener("click", closeMobileSidebar);
@@ -430,6 +481,42 @@ async function init() {
   els.cancelSettingsBtn.addEventListener("click", closeSettingsModal);
   els.settingsProvider.addEventListener("change", () => {
     els.externalKeyFields.classList.toggle("hidden", els.settingsProvider.value === "lumina-builtin");
+    if (els.settingsProvider.value === "openai" && els.settingsModelPreset.value.startsWith("gemini")) {
+      els.settingsModelPreset.value = "gpt-4o-mini";
+      els.settingsModel.value = "gpt-4o-mini";
+    } else if (els.settingsProvider.value === "gemini" && els.settingsModelPreset.value.startsWith("gpt")) {
+      els.settingsModelPreset.value = "gemini-2.5-flash";
+      els.settingsModel.value = "gemini-2.5-flash";
+    }
+  });
+
+  els.settingsModelPreset.addEventListener("change", () => {
+    const val = els.settingsModelPreset.value;
+    if (val === "custom") {
+      els.settingsModel.classList.remove("hidden");
+      els.settingsModel.focus();
+    } else {
+      els.settingsModel.classList.add("hidden");
+      els.settingsModel.value = val;
+    }
+  });
+
+  els.testGeminiBtn.addEventListener("click", async () => {
+    const apiKey = els.settingsApikey.value.trim();
+    const model =
+      els.settingsModelPreset.value === "custom"
+        ? els.settingsModel.value.trim()
+        : els.settingsModelPreset.value;
+    els.geminiTestStatus.textContent = "Testing...";
+    els.geminiTestStatus.className = "gemini-test-status";
+    try {
+      const res = await api.testGemini({ apiKey, model });
+      els.geminiTestStatus.textContent = `✓ Connected (${res.model})`;
+      els.geminiTestStatus.className = "gemini-test-status ok";
+    } catch (err) {
+      els.geminiTestStatus.textContent = `✕ ${err.message}`;
+      els.geminiTestStatus.className = "gemini-test-status err";
+    }
   });
 
   els.settingsForm.addEventListener("submit", async (e) => {
@@ -437,9 +524,13 @@ async function init() {
     const username = els.settingsUsername.value.trim() || "Friend";
     const theme = els.settingsTheme.value;
     const provider = els.settingsProvider.value;
+    const chosenModel =
+      els.settingsModelPreset.value === "custom"
+        ? els.settingsModel.value.trim()
+        : els.settingsModelPreset.value;
 
     localStorage.setItem("lumina_api_key", els.settingsApikey.value.trim());
-    localStorage.setItem("lumina_model", els.settingsModel.value.trim());
+    localStorage.setItem("lumina_model", chosenModel);
 
     const res = await api.updateProfile({ username, theme, provider });
     state.profile = res.profile;

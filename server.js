@@ -13,6 +13,19 @@ import { createStore } from "./lib/store.js";
 import { generateBuiltinReply } from "./lib/ai-engine.js";
 import { buildProjectZip } from "./lib/zip.js";
 import { buildStandaloneHtml } from "./lib/standalone.js";
+import { loadDotEnv } from "./lib/env.js";
+
+const GITHUB_RELEASES_URL = "https://github.com/Monish0502/CHAT-AI/releases/latest";
+
+function findLocalApk(rootDir = __dirname) {
+  const candidates = [
+    path.join(rootDir, "downloads", "Lumina-AI.apk"),
+    path.join(rootDir, "android", "app", "build", "outputs", "apk", "debug", "Lumina-AI.apk"),
+    path.join(rootDir, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk"),
+    path.join(rootDir, "android", "app", "build", "outputs", "apk", "release", "app-release.apk")
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +37,7 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".apk": "application/vnd.android.package-archive",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".ico": "image/x-icon",
@@ -67,11 +81,20 @@ async function readJsonBody(req, limitBytes = 1024 * 1024) {
   });
 }
 
-async function callExternalProvider({ provider, apiKey, model, message, history, username, persona }) {
+async function callExternalProvider({
+  provider,
+  apiKey,
+  model,
+  message,
+  history,
+  username,
+  persona,
+  fetchFn = fetch
+}) {
   const systemPrompt = `You are Lumina, a warm, insightful, and mindful AI companion (like Gemini and ChatGPT combined with gentle emotional intelligence). Address the user as "${username}" naturally when appropriate. Current mode: ${persona}. Respond cleanly in Markdown.`;
 
   if (provider === "gemini") {
-    const targetModel = (model || "gemini-2.5-flash").trim();
+    const targetModel = (model || process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const contents = [
       ...history.slice(-12).map((m) => ({
@@ -80,7 +103,7 @@ async function callExternalProvider({ provider, apiKey, model, message, history,
       })),
       { role: "user", parts: [{ text: message }] }
     ];
-    const response = await fetch(url, {
+    const response = await fetchFn(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -95,12 +118,12 @@ async function callExternalProvider({ provider, apiKey, model, message, history,
     const text =
       data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
       "I received an empty response from Gemini.";
-    return { text };
+    return { text, model: targetModel };
   }
 
   if (provider === "openai") {
     const targetModel = (model || "gpt-4o-mini").trim();
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetchFn("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -123,7 +146,7 @@ async function callExternalProvider({ provider, apiKey, model, message, history,
       throw new Error(data?.error?.message || `OpenAI API error (${response.status})`);
     }
     const text = data?.choices?.[0]?.message?.content || "I received an empty response from OpenAI.";
-    return { text };
+    return { text, model: targetModel };
   }
 
   return null;
@@ -132,7 +155,9 @@ async function callExternalProvider({ provider, apiKey, model, message, history,
 export function createAppServer({
   storePath,
   publicDir = DEFAULT_PUBLIC_DIR,
-  nowProvider = () => new Date()
+  nowProvider = () => new Date(),
+  fetchFn = fetch,
+  geminiApiKey = process.env.GEMINI_API_KEY || ""
 } = {}) {
   const store = createStore(storePath);
 
@@ -170,6 +195,49 @@ export function createAppServer({
         return;
       }
 
+      if (pathname === "/api/download/apk" && req.method === "GET") {
+        const apkPath = findLocalApk(__dirname);
+        if (!apkPath) {
+          return sendJson(res, 404, {
+            error: "Android APK has not been compiled locally yet. Build on GitHub Actions or open android/ in Android Studio.",
+            releasesUrl: GITHUB_RELEASES_URL
+          });
+        }
+        const apkBuf = fs.readFileSync(apkPath);
+        res.writeHead(200, {
+          "Content-Type": "application/vnd.android.package-archive",
+          "Content-Disposition": 'attachment; filename="Lumina-AI.apk"',
+          "Content-Length": String(apkBuf.length),
+          "Cache-Control": "no-store"
+        });
+        res.end(apkBuf);
+        return;
+      }
+
+      if (pathname === "/api/test-gemini" && req.method === "POST") {
+        const body = await readJsonBody(req);
+        const keyToUse = String(body.apiKey || geminiApiKey || "").trim();
+        const modelToUse = String(body.model || process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+        if (!keyToUse) {
+          return sendJson(res, 400, { ok: false, error: "Please enter a Gemini API key first." });
+        }
+        try {
+          const result = await callExternalProvider({
+            provider: "gemini",
+            apiKey: keyToUse,
+            model: modelToUse,
+            message: "Reply briefly with: Lumina Gemini connected.",
+            history: [],
+            username: "Friend",
+            persona: "companion",
+            fetchFn
+          });
+          return sendJson(res, 200, { ok: true, model: result.model, preview: result.text.slice(0, 80) });
+        } catch (err) {
+          return sendJson(res, 400, { ok: false, error: err.message || "Gemini connection failed" });
+        }
+      }
+
       if (pathname === "/api/bootstrap" && req.method === "GET") {
         const offset = Number.parseInt(reqUrl.searchParams.get("offset") || "0", 10) || 0;
         const now = nowProvider();
@@ -186,7 +254,10 @@ export function createAppServer({
           savedQuotes: state.savedQuotes,
           conversations: state.conversations,
           allQuotes: POSITIVE_QUOTES,
-          allSlogans: SLOGANS
+          allSlogans: SLOGANS,
+          serverHasGemini: Boolean(geminiApiKey),
+          hasLocalApk: Boolean(findLocalApk(__dirname)),
+          githubReleasesUrl: GITHUB_RELEASES_URL
         });
       }
 
@@ -259,8 +330,13 @@ export function createAppServer({
 
         const state = store.getState();
         const persona = String(body.persona || state.profile.persona || "companion");
-        const provider = String(body.provider || state.profile.provider || "lumina-builtin");
-        const apiKey = String(body.apiKey || "").trim();
+        const configuredServerGemini = String(geminiApiKey || "").trim();
+        const requestedProvider = String(body.provider || state.profile.provider || "lumina-builtin");
+        const provider =
+          requestedProvider === "lumina-builtin" && configuredServerGemini
+            ? "gemini"
+            : requestedProvider;
+        const apiKey = String(body.apiKey || (provider === "gemini" ? configuredServerGemini : "")).trim();
         const model = String(body.model || "").trim();
 
         let conv = body.conversationId ? store.getConversation(body.conversationId) : null;
@@ -285,7 +361,8 @@ export function createAppServer({
               message,
               history: conv.messages,
               username: state.profile.username,
-              persona
+              persona,
+              fetchFn
             });
             if (external) {
               reply = { text: external.text };
@@ -360,6 +437,7 @@ export function createAppServer({
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
 if (isMain) {
+  loadDotEnv();
   const port = Number.parseInt(process.env.PORT || "3000", 10);
   const server = createAppServer();
   server.listen(port, "127.0.0.1", () => {

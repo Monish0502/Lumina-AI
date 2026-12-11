@@ -1,0 +1,20 @@
+# Dependencies & local runtime state
+node_modules/
+data/
+.env
+
+# Build artifacts & archives
+*.apk
+*.aab
+*.zip
+*.keystore
+*.jks
+
+# Android / Gradle local caches
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/.idea/
+android/*.iml
+android/app/*.iml
