@@ -64,7 +64,7 @@ test("Gemini API integration: test-gemini, chat forwarding, and APK endpoint", a
   // 1. Bootstrap reports serverHasGemini = true
   const boot = await (await fetch(`${baseUrl}/api/bootstrap`)).json();
   assert.equal(boot.serverHasGemini, true);
-  assert.match(boot.githubReleasesUrl, /github\.com\/Monish0502\/CHAT-AI/);
+  assert.match(boot.githubReleasesUrl, /github\.com\/Monish0502\/Lumina-AI/);
 
   // 2. Test-Gemini endpoint validates via Gemini URL
   const testRes = await fetch(`${baseUrl}/api/test-gemini`, {

@@ -64,7 +64,7 @@ const state = {
   },
   serverHasGemini: false,
   hasLocalApk: false,
-  githubReleasesUrl: "https://github.com/Monish0502/CHAT-AI/releases/latest",
+  githubReleasesUrl: "https://github.com/Monish0502/Lumina-AI/releases/latest",
   daily: null,
   todayCheckIn: null,
   streak: 0,

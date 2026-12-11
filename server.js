@@ -15,7 +15,7 @@ import { buildProjectZip } from "./lib/zip.js";
 import { buildStandaloneHtml } from "./lib/standalone.js";
 import { loadDotEnv } from "./lib/env.js";
 
-const GITHUB_RELEASES_URL = "https://github.com/Monish0502/CHAT-AI/releases/latest";
+const GITHUB_RELEASES_URL = "https://github.com/Monish0502/Lumina-AI/releases/latest";
 
 function findLocalApk(rootDir = __dirname) {
   const candidates = [
